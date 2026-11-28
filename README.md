@@ -1,9 +1,11 @@
 # tv-epg: свой телегид
 
 Каждую ночь (00:30 UTC) GitHub Actions собирает одну телепрограмму на все каналы из `channels.csv`
-и выкладывает её на GitHub Pages:
+и выкладывает её в ветку `epg` (перезаписывается каждую ночь):
 
-**https://chayeralex-glitch.github.io/tv-epg/epg.xml.gz**
+**https://raw.githubusercontent.com/chayeralex-glitch/tv-epg/epg/epg.xml.gz**
+
+Отчёт сборки: https://raw.githubusercontent.com/chayeralex-glitch/tv-epg/epg/report.json
 
 Этот адрес вписывается в OTT Navigator → «Пользовательские источники EPG». Вторым адресом там остаётся EPG провайдера.
 
@@ -22,5 +24,5 @@
 - `build.py`: сборка (Python 3, только стандартная библиотека). Итог сборки: `public/report.json`.
 - `.github/workflows/epg.yml`: ночной запуск и публикация.
 
-## Включить
-Settings → Pages → Source: **GitHub Actions**. Первый запуск: Actions → epg → Run workflow.
+## Запуск
+Сам — каждую ночь и после правки `build.py`, `sources.txt`, `channels.csv` или workflow в `main`. Вручную: Actions → epg → Run workflow.
