@@ -1,0 +1,71 @@
+name: epg
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 00:30 UTC = 02:30/03:30 Israel
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # iptv-org/epg collects programmes from TV sites itself. Any failure here only means fewer sources.
+      - name: Get iptv-org/epg
+        id: grabber
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git iptv-epg
+          cd iptv-epg && npm install --no-audit --no-fund
+
+      - name: Grab TV sites (each site has its own time limit)
+        if: steps.grabber.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p grab grab-channels
+          python build.py --make-grab-channels iptv-epg \
+            --sites yes.co.il,9tv.co.il,mako.co.il,tv.mail.ru,ctc.ru --out grab-channels
+          for f in grab-channels/*.channels.xml; do
+            [ -e "$f" ] || continue
+            site=$(basename "$f" .channels.xml)
+            ( cd iptv-epg && timeout 25m npm run grab --- --channels="../$f" \
+                --output="../grab/$site.xml" --days=3 --maxConnections=5 --timeout=20000 ) \
+              || echo "::warning::grab $site failed or timed out"
+          done
+          ls -la grab || true
+
+      - name: Build guide
+        run: python build.py --out public/epg.xml.gz
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

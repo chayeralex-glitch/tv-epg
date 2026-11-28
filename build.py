@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Own TV guide for all channels of channels.csv (adult channels are skipped).
+
+For every channel it picks ONE source: the one whose timetable agrees with the most
+independent sources, then the playlist tvg-id match, descriptions and length.
+Israeli channels: Hebrew first, and among Hebrew guides epg.team first.
+Output channel id = tvg-id from the playlist, so the player links it exactly.
+
+Python 3.8+, standard library only.
+
+  python build.py                       -> public/epg.xml.gz + public/report.json
+  python build.py --make-grab-channels iptv-epg --sites yes.co.il,tv.mail.ru --out grab-channels
+"""
+import argparse, csv, datetime as dt, gzip, json, os, re, shutil, sys, tempfile, time, urllib.request
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NOW = dt.datetime.now(dt.timezone.utc)
+NOW_MIN = int(NOW.timestamp() // 60)
+
+# ---------- channel names ----------
+_BRACKETS = re.compile(r'\[[^\]]*\]|\([^)]*\)')
+_MARKS = re.compile(r'(?<![^\W_])(uhd|fhd|hd|sd|4k|50|hevc|orig|israel|il|ru)(?![^\W_])')
+_ORIG = re.compile(r'\borig\b', re.I)
+_JUNK = re.compile(r'[^\w+]|_')
+
+# The five main Israeli channels have many names
+CANON = {'11': 'kan11', 'kan11': 'kan11', 'כאן11': 'kan11',
+         '12': 'keshet12', 'keshet12': 'keshet12', 'קשת12': 'keshet12', 'ערוץ12': 'keshet12',
+         '13': 'reshet13', 'reshet13': 'reshet13', 'רשת13': 'reshet13', 'ערוץ13': 'reshet13',
+         '14': 'now14', 'now14': 'now14', 'ערוץ14': 'now14', 'עכשיו14': 'now14',
+         '9': 'il9', 'ערוץ9': 'il9'}
+NUMERIC = re.compile(r'^\d+$')
+
+
+def name_key(name):
+    k = _ORIG.sub('', name or '').lower()
+    k = _BRACKETS.sub(' ', k)
+    k = _MARKS.sub(' ', k)
+    k = _JUNK.sub('', k)
+    return k.replace('channel', '')
+
+
+def canon_key(name, hebrew):
+    """Key used for matching. Bare numbers only for the main Israeli channels."""
+    k = name_key(name)
+    if not k:
+        return None
+    if NUMERIC.match(k):
+        return CANON[k] if hebrew and k in CANON else None
+    return CANON.get(k, k)
+
+
+# ---------- XMLTV ----------
+def xmltv_minutes(t):
+    """'20261128193000 +0200' -> minutes since epoch (UTC)."""
+    if not t or len(t) < 12:
+        return None
+    t = t.strip()
+    core = t[:14] if len(t) >= 14 and t[12:14].isdigit() else t[:12] + '00'
+    try:
+        d = dt.datetime.strptime(core, '%Y%m%d%H%M%S')
+    except ValueError:
+        return None
+    m = re.search(r'([+-])(\d\d):?(\d\d)\s*$', t)
+    off = 0
+    if m:
+        off = int(m.group(2)) * 60 + int(m.group(3))
+        if m.group(1) == '-':
+            off = -off
+    return int(d.replace(tzinfo=dt.timezone.utc).timestamp() // 60) - off
+
+
+def open_any(path):
+    with open(path, 'rb') as f:
+        head = f.read(2)
+    return gzip.open(path, 'rb') if head == b'\x1f\x8b' else open(path, 'rb')
+
+
+HEB = re.compile('[֐-׿]')
+CYR = re.compile('[Ѐ-ӿ]')
+
+
+class Stat:
+    __slots__ = ('id', 'names', 'starts', 'now', 'upcoming', 'desc', 'cyr', 'heb', 'last')
+
+    def __init__(self, cid):
+        self.id, self.names, self.starts = cid, [], []
+        self.now, self.upcoming, self.desc, self.cyr, self.heb, self.last = False, 0, 0, 0, 0, 0
+
+
+def scan(path):
+    stats = {}
+    with open_any(path) as f:
+        ctx = ET.iterparse(f, events=('start', 'end'))
+        _, root = next(ctx)
+        if root.tag != 'tv':
+            raise ValueError('not XMLTV')
+        n = 0
+        for ev, el in ctx:
+            if ev != 'end':
+                continue
+            if el.tag == 'channel':
+                cid = el.get('id') or ''
+                s = stats.get(cid) or stats.setdefault(cid, Stat(cid))
+                s.names += [(d.text or '').strip() for d in el.findall('display-name') if d.text]
+                root.clear()
+            elif el.tag == 'programme':
+                cid = el.get('channel') or ''
+                s = stats.get(cid) or stats.setdefault(cid, Stat(cid))
+                a, b = xmltv_minutes(el.get('start')), xmltv_minutes(el.get('stop'))
+                if a is not None:
+                    b = b if b is not None else a
+                    s.last = max(s.last, b)
+                    if a <= NOW_MIN < b:
+                        s.now = True
+                    if NOW_MIN - 180 <= a < NOW_MIN + 1440:
+                        s.starts.append(a)
+                    if b > NOW_MIN and a < NOW_MIN + 3 * 1440:
+                        s.upcoming += 1
+                        d = next((x.text for x in el.findall('desc') if x.text and len(x.text.strip()) > 15), None)
+                        if d:
+                            s.desc += 1
+                            if CYR.search(d):
+                                s.cyr += 1
+                            elif HEB.search(d):
+                                s.heb += 1
+                n += 1
+                if n % 5000 == 0:
+                    root.clear()
+    return stats
+
+
+def agree(a, b):
+    if not a or not b:
+        return 0.0
+    sb = set(b)
+    hit = sum(1 for t in a if any((t + d) in sb for d in range(-5, 6)))
+    return hit / len(a)
+
+
+# ---------- our channels ----------
+class Group:
+    def __init__(self, key):
+        self.key, self.names, self.ids, self.il, self.cands = key, [], [], False, []
+
+
+def load_channels(path):
+    groups, adult = {}, 0
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            if str(r.get('adult', '0')).strip() == '1':
+                adult += 1
+                continue
+            name, tvg, grp = (r.get('name') or '').strip(), (r.get('tvg_id') or '').strip(), r.get('group') or ''
+            il = name.endswith(' IL') or bool(re.search('Изра|Israel|ישראל', grp))
+            k = canon_key(name, il)
+            if not k:
+                k = 'name:' + name  # a bare number that is not a main Israeli channel: matched by id only
+            g = groups.get(k) or groups.setdefault(k, Group(k))
+            if name not in g.names:
+                g.names.append(name)
+            if tvg and tvg not in g.ids:
+                g.ids.append(tvg)
+            g.il = g.il or il
+    return groups, adult
+
+
+def family(src):
+    if src.startswith('grab:'):
+        return src
+    h = urlparse(src).hostname or src
+    return 'iptv' if h in ('iptv.pm', 'iptv.online') else h
+
+
+def download(url, path):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (tv-epg builder)'})
+    with urllib.request.urlopen(req, timeout=120) as r, open(path, 'wb') as f:
+        total = 0
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > 700 * 2 ** 20:
+                raise ValueError('too big')
+            f.write(chunk)
+    return total
+
+
+def read_sources(path):
+    with open(path, encoding='utf-8-sig') as f:
+        return [l.strip() for l in f if l.strip().startswith(('http://', 'https://'))]
+
+
+def build(args):
+    groups, adult = load_channels(args.channels)
+    by_id = {}
+    for g in groups.values():
+        for i in g.ids:
+            by_id.setdefault(i, g)
+    print(f'channels: {len(groups)} unique (adult skipped: {adult})', flush=True)
+
+    work = tempfile.mkdtemp(prefix='epg-')
+    sources = [(u, u) for u in read_sources(args.sources)]
+    if os.path.isdir(args.grab_dir):
+        for fn in sorted(os.listdir(args.grab_dir)):
+            if fn.endswith(('.xml', '.xml.gz')):
+                sources.append(('grab:' + fn.split('.xml')[0], os.path.join(args.grab_dir, fn)))
+    report = []
+    try:
+        for n, (src, loc) in enumerate(sources, 1):
+            row = {'source': src.split('?')[0], 'status': '', 'channels': 0, 'ours': 0}
+            path = loc
+            t0 = time.time()
+            try:
+                if not src.startswith('grab:'):
+                    path = os.path.join(work, f'source{n}.bin')
+                    row['mb'] = round(download(loc, path) / 2 ** 20, 1)
+                stats = scan(path)
+                row['status'], row['channels'] = 'ok', len(stats)
+            except Exception as e:  # one bad source must not stop the build
+                row['status'] = f'{type(e).__name__}: {str(e)[:80]}'
+                report.append(row)
+                print(f'{n}/{len(sources)} {row["source"]}: {row["status"]}', flush=True)
+                if path != loc and os.path.exists(path):
+                    os.remove(path)
+                continue
+            index = {}
+            for s in stats.values():
+                if not s.upcoming:
+                    continue
+                for nm in s.names:
+                    k = canon_key(nm, s.heb > 0)
+                    if k and k not in index:
+                        index[k] = s
+            fam = family(src)
+            hits = 0
+            for g in groups.values():
+                found = []
+                for i in g.ids:
+                    s = stats.get(i)
+                    if s and s.upcoming:
+                        found.append((s, True))
+                s = index.get(g.key)
+                if s:
+                    found.append((s, False))
+                seen = set()
+                for s, by_tvg in found:
+                    if s.id in seen:
+                        continue
+                    seen.add(s.id)
+                    g.cands.append({'src': src, 'path': path, 'fam': fam, 'id': s.id, 'by_id': by_tvg,
+                                    'starts': s.starts, 'now': s.now, 'desc': s.desc / s.upcoming,
+                                    'text': (s.cyr + s.heb) / s.upcoming, 'heb': s.heb / s.upcoming,
+                                    'days': round((s.last - NOW_MIN) / 1440, 1)})
+                if found:
+                    hits += 1
+            row['ours'] = hits
+            report.append(row)
+            print(f'{n}/{len(sources)} {row["source"]}: ok, {row["channels"]} channels, ours {hits}, '
+                  f'{int(time.time() - t0)} s', flush=True)
+            del stats, index
+
+        # pick one source per channel
+        picks = {}
+        for g in groups.values():
+            if not g.cands:
+                continue
+            fams = {c['fam'] for c in g.cands}
+            for c in g.cands:
+                others = fams - {c['fam']}
+                ok = sum(1 for f in others
+                         if any(o['fam'] == f and agree(c['starts'], o['starts']) >= 0.7 for o in g.cands))
+                c['confirm'], c['of'] = ok, len(others)
+                score = (2000 if c['now'] else 0) + (3000 * ok / len(others) if others else 0) \
+                    + (600 if c['by_id'] else 0) + 900 * c['desc'] + 300 * c['text'] + 100 * min(max(c['days'], 0), 3)
+                if g.il:
+                    score += 6000 * c['heb'] + (5000 if c['fam'] == 'epg.team' and c['heb'] > 0.5 else 0)
+                c['score'] = score
+            picks[g.key] = max(g.cands, key=lambda c: c['score'])
+
+        # write
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)) or '.', exist_ok=True)
+        tmp_out = os.path.join(work, 'epg.xml.gz')
+        frm, to = NOW_MIN - 360, int(dt.datetime.combine(NOW.date() + dt.timedelta(days=4), dt.time(),
+                                                         tzinfo=dt.timezone.utc).timestamp() // 60)
+        used, wanted = set(), {}
+        programmes = 0
+        with gzip.open(tmp_out, 'wt', encoding='utf-8') as out:
+            out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="tv-epg">\n')
+            for key, c in picks.items():
+                g = groups[key]
+                ids = [i for i in (g.ids or [g.names[0]]) if i not in used]
+                if not ids:
+                    continue
+                used.update(ids)
+                for i in ids:
+                    ch = ET.Element('channel', id=i)
+                    for nm in g.names:
+                        ET.SubElement(ch, 'display-name').text = nm
+                    out.write(ET.tostring(ch, encoding='unicode') + '\n')
+                wanted.setdefault(c['path'], {}).setdefault(c['id'], []).extend(ids)
+            for path, chans in wanted.items():
+                with open_any(path) as f:
+                    ctx = ET.iterparse(f, events=('start', 'end'))
+                    _, root = next(ctx)
+                    for ev, el in ctx:
+                        if ev != 'end' or el.tag != 'programme':
+                            continue
+                        ids = chans.get(el.get('channel') or '')
+                        if ids:
+                            a, b = xmltv_minutes(el.get('start')), xmltv_minutes(el.get('stop'))
+                            if a is not None and (b if b is not None else a) > frm and a < to:
+                                el.tail = None
+                                for i in ids:
+                                    el.set('channel', i)
+                                    out.write(ET.tostring(el, encoding='unicode').strip() + '\n')
+                                    programmes += 1
+                        root.clear()
+            out.write('</tv>\n')
+        shutil.move(tmp_out, args.out)
+
+        with_desc = sum(1 for c in picks.values() if c['desc'] >= 0.5)
+        il = [g for g in groups.values() if g.il]
+        summary = {
+            'built_utc': NOW.strftime('%Y-%m-%d %H:%M'),
+            'channels_total': len(groups), 'adult_skipped': adult,
+            'channels_with_guide': len(picks), 'with_descriptions': with_desc,
+            'matched_by_playlist_id': sum(1 for c in picks.values() if c['by_id']),
+            'israeli': len(il), 'israeli_with_guide': sum(1 for g in il if g.key in picks),
+            'israeli_hebrew': sum(1 for g in il if g.key in picks and picks[g.key]['heb'] > 0.5),
+            'israeli_from_epg_team': sum(1 for g in il if g.key in picks and picks[g.key]['fam'] == 'epg.team'),
+            'programmes': programmes, 'size_mb': round(os.path.getsize(args.out) / 2 ** 20, 1),
+            'sources': report,
+        }
+        with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), 'report.json'), 'w', encoding='utf-8') as f:
+            json.dump(summary, f, ensure_ascii=False, indent=1)
+        print(json.dumps({k: v for k, v in summary.items() if k != 'sources'}, ensure_ascii=False))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def make_grab_channels(args):
+    """Writes <site>.channels.xml with only our channels, for iptv-org/epg grab."""
+    groups, _ = load_channels(args.channels)
+    keys = set(groups)
+    os.makedirs(args.out, exist_ok=True)
+    for site in [s.strip() for s in args.sites.split(',') if s.strip()]:
+        src = os.path.join(args.make_grab_channels, 'sites', site, f'{site}.channels.xml')
+        if not os.path.exists(src):
+            print(f'{site}: no channels file', flush=True)
+            continue
+        tree = ET.parse(src)
+        keep = [c for c in tree.getroot().findall('channel')
+                if canon_key(c.text or '', (c.get('lang') or '') == 'he') in keys]
+        if not keep:
+            print(f'{site}: none of our channels', flush=True)
+            continue
+        root = ET.Element('channels')
+        root.extend(keep)
+        ET.ElementTree(root).write(os.path.join(args.out, f'{site}.channels.xml'), encoding='utf-8', xml_declaration=True)
+        print(f'{site}: {len(keep)} channels', flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
+    p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
+    p.add_argument('--grab-dir', default=os.path.join(HERE, 'grab'))
+    p.add_argument('--out', default=os.path.join(HERE, 'public', 'epg.xml.gz'))
+    p.add_argument('--make-grab-channels', metavar='IPTV_ORG_EPG_DIR')
+    p.add_argument('--sites', default='')
+    a = p.parse_args()
+    if a.make_grab_channels:
+        a.out = a.out if not a.out.endswith('.gz') else os.path.join(HERE, 'grab-channels')
+        make_grab_channels(a)
+    else:
+        build(a)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

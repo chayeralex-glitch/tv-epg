@@ -1,0 +1,18 @@
+﻿# Рабочие источники EPG (проверено 28.11.2026). Одна ссылка в строке, # - комментарий.
+http://epg.team/tvteam.xml.gz
+https://bcumedia.pro/epg.xml.gz
+http://epg.it999.ru/edem.xml.gz
+http://only4.tv/epg/epg.xml.gz
+http://api.ttvrun.one/ttv.xmltv.xml.gz
+https://antifriz.tv/xmltv.xml.gz
+http://topiptv.info/download/topiptv.xml.gz
+https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz
+https://iptvx.one/epg/epg.xml.gz
+https://epg.pw/xmltv/epg_RU.xml.gz
+https://raw.githubusercontent.com/PSYSANICH777/israel-epg/main/guide.xml.gz
+https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz
+https://infabls.github.io/iptv-epg/epg.xml.gz
+http://www.teleguide.info/download/new3/xmltv.xml.gz
+https://iptv.pm/epg/epg.xml.gz
+https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz
+https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/guide.xml.gz
