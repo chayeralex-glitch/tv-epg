@@ -14,12 +14,8 @@ OUT = os.path.join(os.path.dirname(HERE), 'public-en')
 UA = 'Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
 IPTV_ORG = 'https://iptv-org.github.io/iptv/languages/eng.m3u'
-MJH = {  # service -> regions (English-speaking); file names: <region>.m3u8 / <region>.xml.gz
-    'SamsungTVPlus': ['us', 'gb', 'ca', 'au'],
-    'PlutoTV': ['us', 'gb', 'ca'],
-    'Plex': ['us', 'gb', 'ca', 'au'],
-    'Roku': ['all'],
-}
+# i.mjh.nz no longer publishes playlists (29.11: only <region>.xml.gz guides) -- FAST channels come via iptv-org.
+MJH = {}
 # our groups (Russian, as in Alexey's player) <- keywords in the source group-title / name
 GROUPS = [
     ('🍳 Еда', r'food|cook|kitchen|chef|culinary|baking|recipe'),
@@ -125,7 +121,7 @@ def main():
     final = sorted(best.values(), key=lambda c: ([g for g, _ in GROUPS].index(c['ours']), c['name'].lower()))
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'en.m3u'), 'w', encoding='utf-8') as f:
-        f.write(f'#EXTM3U url-tvg="{",".join(epgs)}"\n')
+        f.write('#EXTM3U\n')
         for c in final:
             f.write(f'#EXTINF:-1 tvg-id="{c["id"]}" tvg-logo="{c["logo"]}" group-title="{c["ours"]}",{c["name"]}\n{c["url"]}\n')
     by_group = {}
