@@ -1,0 +1,27 @@
+name: diag
+on:
+  push:
+    branches: [main]
+    paths: [diag/**]
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find channels
+        run: |
+          mkdir -p diag-out
+          python diag/find_channels.py "$(cat diag/pattern.txt)" | tee diag-out/found.txt
+      - name: Publish to branch diag
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd diag-out
+          git init -q -b diag
+          git config user.name "tv-epg bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "diag $(date -u '+%F %H:%M')"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" diag
