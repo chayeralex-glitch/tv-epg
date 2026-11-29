@@ -114,7 +114,12 @@ def main():
         u = BUDDY.format(fn)
         try:
             body, _ = get(u)
-            items = parse_m3u(body.decode('utf-8', 'ignore'), fn)
+            text = body.decode('utf-8', 'ignore')
+            items = parse_m3u(text, fn)
+            m = re.search(r'(?:url-tvg|x-tvg-url)="([^"]+)"', text[:2000])
+            for e in (m.group(1).split(',') if m else []):
+                if e.strip() and e.strip() not in epgs:
+                    epgs.append(e.strip())
             for it in items:
                 it['cc'] = cc
             cands += items
