@@ -51,8 +51,18 @@ def parse_m3u(text, src):
     return out
 
 
+EN_COUNTRIES = {'us', 'uk', 'ca', 'au', 'nz', 'ie'}  # 29.11 Alexey: no European channels in their own languages
+
+
+def country(ch):
+    m = re.search(r'\.([a-z]{2})(?:@|$)', ch['id'] or '')
+    return m.group(1) if m else ''
+
+
 def our_group(ch):
     text = f"{ch['group']} {ch['name']}"
+    if country(ch) not in EN_COUNTRIES:
+        return None
     if re.search(r'\[(geo-blocked|not 24/7)\]', ch['name'], re.I):  # iptv-org marks: blocked outside a country / not always on
         return None
     if SKIP.search(ch['group'] or '') and not re.search(GROUPS[0][1] + '|' + GROUPS[1][1], text, re.I):
