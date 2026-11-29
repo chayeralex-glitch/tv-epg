@@ -19,7 +19,7 @@ MJH = {}
 # our groups (Russian, as in Alexey's player) <- keywords in the source group-title / name
 GROUPS = [
     ('🍳 Еда', r'food|cook|kitchen|chef|culinary|baking|recipe'),
-    ('✈️ Путешествия', r'travel|outdoor|adventure|explore|journey|tour'),
+    ('✈️ Путешествия', r'travel|adventure|explore|journey|destination|places'),
     ('🧸 Мультфильмы', r'animation|cartoon|kids|children|family|anime|toon'),
     ('🎬 Фильмы', r'movie|film|cinema|classic|western|thriller|horror|action'),
     ('📺 Сериалы', r'series|drama|sitcom|comedy|crime|mystery|reality|tv shows|entertainment'),
@@ -62,6 +62,8 @@ def country(ch):
 def our_group(ch):
     text = f"{ch['group']} {ch['name']}"
     if country(ch) not in EN_COUNTRIES:
+        return None
+    if re.search(r'\b(pga|golf|poker|nfl|nba|nhl|mlb|ufc|wwe|fishing|hunting|sport)', ch['name'], re.I):
         return None
     if re.search(r'\[(geo-blocked|not 24/7)\]', ch['name'], re.I):  # iptv-org marks: blocked outside a country / not always on
         return None
