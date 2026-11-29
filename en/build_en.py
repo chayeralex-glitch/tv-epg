@@ -44,6 +44,7 @@ def parse_m3u(text, src):
         elif line and not line.startswith('#') and info:
             attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', info))
             name = info.rsplit(',', 1)[-1].strip()
+            name = re.sub(r'\s*\((\d{3,4}p)\)', '', name).strip()
             out.append({'name': name, 'url': line, 'id': attrs.get('tvg-id', ''), 'logo': attrs.get('tvg-logo', ''),
                         'group': attrs.get('group-title', ''), 'src': src})
             info = None
@@ -52,6 +53,8 @@ def parse_m3u(text, src):
 
 def our_group(ch):
     text = f"{ch['group']} {ch['name']}"
+    if re.search(r'\[(geo-blocked|not 24/7)\]', ch['name'], re.I):  # iptv-org marks: blocked outside a country / not always on
+        return None
     if SKIP.search(ch['group'] or '') and not re.search(GROUPS[0][1] + '|' + GROUPS[1][1], text, re.I):
         return None
     for g, pat in GROUPS:
