@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.py, sources.txt, channels.csv, aliases.csv, .github/workflows/epg.yml]
+    paths: [build.py, sources.txt, channels.csv, aliases.csv, logos.csv, .github/workflows/epg.yml]
 
 concurrency:
   group: epg
@@ -52,6 +52,14 @@ jobs:
               || echo "::warning::grab $site failed or timed out"
           done
           ls -la grab || true
+
+      # Logo list of tv-logo/tv-logos (names only, no images): fills logos the sources do not have.
+      - name: Get tv-logos list
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/tv-logo/tv-logos.git tv-logos
+          git -C tv-logos ls-tree -r --name-only HEAD > logos-tree.txt
+          wc -l logos-tree.txt
 
       - name: Build guide
         run: python build.py --out public/epg.xml.gz

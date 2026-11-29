@@ -146,7 +146,7 @@ def agree(a, b):
 # ---------- our channels ----------
 class Group:
     def __init__(self, key):
-        self.key, self.names, self.ids, self.il, self.cands = key, [], [], False, []
+        self.key, self.names, self.ids, self.il, self.cands, self.group = key, [], [], False, [], ''
 
 
 def load_channels(path):
@@ -167,6 +167,7 @@ def load_channels(path):
             if tvg and tvg not in g.ids:
                 g.ids.append(tvg)
             g.il = g.il or il
+            g.group = g.group or grp
     return groups, adult
 
 
@@ -187,6 +188,98 @@ def load_aliases(path, groups):
                     n += 1
     return n
 
+
+
+# ---------- logos (tv-logo/tv-logos, only for channels whose source gave no icon) ----------
+LOGO_RAW = 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/'
+_LOGO_CC = re.compile(r'-[a-z]{2,3}$')
+COUNTRY_WORDS = {'израил': 'israel', 'росси': 'russia', 'украин': 'ukraine', 'герман': 'germany', 'франц': 'france',
+                 'итал': 'italy', 'испан': 'spain', 'турц': 'turkey', 'польш': 'poland', 'великобрит': 'united-kingdom',
+                 'англ': 'united-kingdom', 'сша': 'united-states', 'usa': 'united-states', 'uk': 'united-kingdom',
+                 'беларус': 'world-europe', 'казах': 'world-asia', 'армен': 'world-asia', 'грузи': 'world-europe'}
+SUFFIX_COUNTRY = {'il': 'israel', 'ru': 'russia', 'ua': 'ukraine', 'de': 'germany', 'fr': 'france', 'it': 'italy',
+                  'es': 'spain', 'tr': 'turkey', 'pl': 'poland', 'uk': 'united-kingdom', 'us': 'united-states'}
+FALLBACK_FOLDERS = ['international', 'united-states', 'united-kingdom', 'world-europe', 'world-middle-east',
+                    'world-asia', 'world-africa', 'world-latin-america']
+
+
+def load_logo_tree(path):
+    """logos-tree.txt (git ls-tree of tv-logos) -> {folder: {key: path}}."""
+    tree = {}
+    if not path or not os.path.exists(path):
+        return tree
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line.startswith('countries/') or not line.endswith('.png'):
+                continue
+            parts = line.split('/')
+            if len(parts) != 3:
+                continue
+            folder, slug = parts[1], parts[2][:-4]
+            k = name_key(_LOGO_CC.sub('', slug))
+            if k:
+                tree.setdefault(folder, {}).setdefault(k, line)
+    return tree
+
+
+def load_logo_overrides(path):
+    """logos.csv: name,logo -- logo is a full URL or a tv-logos path like israel/house-plus-il."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            name, logo = (r.get('name') or '').strip(), (r.get('logo') or '').strip()
+            if not name or not logo:
+                continue
+            if not logo.startswith('http'):
+                logo = LOGO_RAW + 'countries/' + logo + ('' if logo.endswith('.png') else '.png')
+            out[name_key(name)] = logo
+    return out
+
+
+def country_folders(g):
+    folders = []
+    if g.il:
+        folders.append('israel')
+    for nm in g.names:
+        m = re.search(r'\b([A-Za-z]{2})\s*$', nm)
+        if m and m.group(1).lower() in SUFFIX_COUNTRY:
+            folders.append(SUFFIX_COUNTRY[m.group(1).lower()])
+        if CYR.search(nm):
+            folders.append('russia')
+    grp = (g.group or '').lower()
+    for word, folder in COUNTRY_WORDS.items():
+        if re.search(r'(?<![a-zа-я])' + word, grp):
+            folders.append(folder)
+    for folder in re.findall(r'[a-z]+(?: [a-z]+)*', grp):
+        folders.append(folder.replace(' ', '-'))
+    seen, res = set(), []
+    for f in folders:
+        if f not in seen:
+            seen.add(f)
+            res.append(f)
+    return res
+
+
+def find_logo(g, tree, overrides):
+    keys = [name_key(n) for n in g.names]
+    for k in keys:
+        if k in overrides:
+            return overrides[k]
+    if not tree:
+        return ''
+    own = [f for f in country_folders(g) if f in tree]
+    for folders, short_ok in ((own, True), (FALLBACK_FOLDERS, False)):
+        for f in folders:
+            idx = tree.get(f, {})
+            for k in keys:
+                if not k or (not short_ok and (len(k) < 4 or NUMERIC.match(k))):
+                    continue
+                if k in idx:
+                    return LOGO_RAW + idx[k]
+    return ''
 
 def family(src):
     if src.startswith('grab:'):
@@ -309,7 +402,10 @@ def build(args):
         frm, to = NOW_MIN - 360, int(dt.datetime.combine(NOW.date() + dt.timedelta(days=4), dt.time(),
                                                          tzinfo=dt.timezone.utc).timestamp() // 60)
         used, wanted = set(), {}
-        programmes = icons = 0
+        programmes = icons = logo_added = logo_only = 0
+        logo_tree = load_logo_tree(args.logo_tree)
+        logo_over = load_logo_overrides(args.logos)
+        print(f'logo folders: {len(logo_tree)}, overrides: {len(logo_over)}', flush=True)
         with gzip.open(tmp_out, 'wt', encoding='utf-8') as out:
             out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="tv-epg">\n')
             for key, c in picks.items():
@@ -323,11 +419,33 @@ def build(args):
                     for nm in g.names:
                         ET.SubElement(ch, 'display-name').text = nm
                     icon = c.get('icon') or next((o['icon'] for o in g.cands if o.get('icon')), '')
+                    if not icon:
+                        icon = find_logo(g, logo_tree, logo_over)
+                        logo_added += bool(icon)
                     if icon:
                         ET.SubElement(ch, 'icon', src=icon)
                         icons += 1
                     out.write(ET.tostring(ch, encoding='unicode') + '\n')
                 wanted.setdefault(c['path'], {}).setdefault(c['id'], []).extend(ids)
+            # channels without a guide: logo only, so the player still shows it
+            for key, g in groups.items():
+                if key in picks:
+                    continue
+                icon = find_logo(g, logo_tree, logo_over)
+                if not icon:
+                    continue
+                ids = [i for i in (g.ids or [g.names[0]]) if i not in used]
+                if not ids:
+                    continue
+                used.update(ids)
+                for i in ids:
+                    ch = ET.Element('channel', id=i)
+                    for nm in g.names:
+                        ET.SubElement(ch, 'display-name').text = nm
+                    ET.SubElement(ch, 'icon', src=icon)
+                    out.write(ET.tostring(ch, encoding='unicode') + '\n')
+                    icons += 1
+                logo_only += 1
             for path, chans in wanted.items():
                 with open_any(path) as f:
                     ctx = ET.iterparse(f, events=('start', 'end'))
@@ -352,7 +470,7 @@ def build(args):
         il = [g for g in groups.values() if g.il]
         summary = {
             'built_utc': NOW.strftime('%Y-%m-%d %H:%M'),
-            'channels_total': len(groups), 'adult_skipped': adult, 'channel_icons': icons,
+            'channels_total': len(groups), 'adult_skipped': adult, 'channel_icons': icons, 'icons_from_tv_logos': logo_added, 'logo_only_channels': logo_only,
             'channels_with_guide': len(picks), 'with_descriptions': with_desc,
             'matched_by_playlist_id': sum(1 for c in picks.values() if c['by_id']),
             'israeli': len(il), 'israeli_with_guide': sum(1 for g in il if g.key in picks),
@@ -395,6 +513,8 @@ def main():
     p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
     p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
+    p.add_argument('--logos', default=os.path.join(HERE, 'logos.csv'))
+    p.add_argument('--logo-tree', default=os.path.join(HERE, 'logos-tree.txt'))
     p.add_argument('--grab-dir', default=os.path.join(HERE, 'grab'))
     p.add_argument('--out', default=os.path.join(HERE, 'public', 'epg.xml.gz'))
     p.add_argument('--make-grab-channels', metavar='IPTV_ORG_EPG_DIR')
