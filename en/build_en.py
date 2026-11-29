@@ -14,8 +14,13 @@ OUT = os.path.join(os.path.dirname(HERE), 'public-en')
 UA = 'Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
 IPTV_ORG = 'https://iptv-org.github.io/iptv/languages/eng.m3u'
-# i.mjh.nz no longer publishes playlists (29.11: only <region>.xml.gz guides) -- FAST channels come via iptv-org.
-MJH = {}
+# i.mjh.nz no longer publishes playlists (29.11: only <region>.xml.gz guides).
+# Ready daily playlists of the free ad-supported services (official APIs, EPG ids = i.mjh.nz):
+# github.com/BuddyChewChew/app-m3u-generator (GitHub Actions, 03:00 UTC).
+BUDDY = 'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/{}.m3u'
+BUDDY_FILES = {'plutotv_us': 'us', 'plutotv_gb': 'uk', 'plutotv_ca': 'ca', 'samsungtvplus_us': 'us',
+               'samsungtvplus_gb': 'uk', 'samsungtvplus_ca': 'ca', 'plex_us': 'us', 'plex_gb': 'uk',
+               'plex_ca': 'ca', 'plex_au': 'au', 'roku_all': 'us', 'tubi_all': 'us'}
 # our groups (Russian, as in Alexey's player) <- keywords in the source group-title / name
 GROUPS = [
     ('🍳 Еда', r'food|cook|kitchen|chef|culinary|baking|recipe'),
@@ -55,6 +60,8 @@ EN_COUNTRIES = {'us', 'uk', 'ca', 'au', 'nz', 'ie'}  # 29.11 Alexey: no European
 
 
 def country(ch):
+    if ch.get('cc'):
+        return ch['cc']
     m = re.search(r'\.([a-z]{2})(?:@|$)', ch['id'] or '')
     return m.group(1) if m else ''
 
@@ -103,17 +110,17 @@ def main():
         report['sources'].append({'source': IPTV_ORG, 'channels': len(items)})
     except Exception as e:
         report['sources'].append({'source': IPTV_ORG, 'error': str(e)[:100]})
-    for svc, regions in MJH.items():
-        for rg in regions:
-            u = f'https://i.mjh.nz/{svc}/{rg}.m3u8'
-            try:
-                body, _ = get(u)
-                items = parse_m3u(body.decode('utf-8', 'ignore'), f'{svc}/{rg}')
-                cands += items
-                epgs.append(f'https://i.mjh.nz/{svc}/{rg}.xml.gz')
-                report['sources'].append({'source': u, 'channels': len(items)})
-            except Exception as e:
-                report['sources'].append({'source': u, 'error': str(e)[:100]})
+    for fn, cc in BUDDY_FILES.items():
+        u = BUDDY.format(fn)
+        try:
+            body, _ = get(u)
+            items = parse_m3u(body.decode('utf-8', 'ignore'), fn)
+            for it in items:
+                it['cc'] = cc
+            cands += items
+            report['sources'].append({'source': u, 'channels': len(items)})
+        except Exception as e:
+            report['sources'].append({'source': u, 'error': str(e)[:100]})
     picked = []
     for ch in cands:
         g = our_group(ch)
