@@ -1,0 +1,441 @@
+== http://epg.team/tvteam.xml.gz: 128 matching channels, 266 programmes
+    ch3504 ['Joker:Пуститися Берега'] last -
+    ch3581 ['Joker:Стівен Кінг'] last -
+    ch3532 ['Joker:Драма'] last -
+    ch3507 ['Joker:Величне Століття'] last -
+    ch3487 ['Joker: CSI: Місце злочину Маямі'] last -
+    ch3476 ['Joker: Доктор Хаус'] last -
+    ch3547 ['Joker:Чорне Дзеркало'] last -
+    ch3496 ['Joker:Твін Пікс'] last -
+    ch3515 ['Joker:Сімянин Гріфіни'] last -
+    ch3483 ['Joker: Футурама'] last -
+    ch3561 ['Joker:Мультколекція'] last -
+    ch3579 ['Joker:Найкращі американські режисери 2'] last -
+    ch3550 ['Joker:Убивства в Одній Будівлі'] last -
+    ch3500 ['Joker:Касл'] last -
+    ch3489 ['Joker: Гра Престолів'] last -
+    ch3557 ['Joker:Героi'] last -
+    ch3558 ['Joker:Fitness'] last -
+    ch3565 ['Joker:Аладдін'] last -
+    ch3530 ['Joker:Рік і Морті'] last -
+    ch3568 ['Joker:Том і Джері'] last -
+    ch3563 ['Joker:Ліло і Стіч'] last -
+    ch3505 ['Joker:Мел Гіпсон'] last -
+    ch3475 ['Joker: Останні з Нас'] last -
+    ch3582 ['Joker:Рассел Кроу'] last -
+    ch3533 ['Joker:Фінеас і Ферб'] last -
+    ch3484 ['Joker: Качині історії'] last -
+    ch3569 ['Joker:Клуб Винкс'] last -
+    ch3473 ['Joker: Simpsons UA'] last -
+    ch3528 ['Joker:Mислити як Злочинець'] last -
+    ch3511 ['Joker:Коломбо'] last -
+    ch3585 ['Joker:Джерард Батлер'] last -
+    ch3577 ['Joker:Джеймс Кемерон'] last -
+    ch3485 ['Joker: CSI: Місце злочину Нью-Йорк'] last -
+    ch3499 ['Joker:Декстер'] last -
+    ch3521 ['Joker:Теорія Великого Вибуху'] last -
+    ch3526 ['Joker:Серіал'] last -
+    ch3495 ['Joker:Леді Баг і Супер Кіт'] last -
+    ch3474 ['Joker: Wednesday'] last -
+    ch3523 ['Joker:Cinema 2'] last -
+    ch3591 ['Joker:Леонардо Ді Капріо'] last -
+== https://bcumedia.pro/epg.xml.gz: 2 matching channels, 14 programmes
+    BOX Relax 4K ['BOX Relax 4K'] last 20261206000000 +0300
+    Твое кино Relax HD ['Твое кино Relax HD'] last 20261206000000 +0300
+== http://epg.it999.ru/edem.xml.gz: 5 matching channels, 320 programmes
+    6708 ['BOX Relax 4K'] last 20261206000000 +0300
+    5573 ['MM Relax HD', 'минимакс-relax HD 30 FPS'] last -
+    93260 ['CineMan Relax 4K'] last 20261206012050 +0300
+    11922 ['Твоє Кіно Relax HD UA'] last 20261130081000 +0300
+    3893 ['TJK TV', 'TJK TV HD TR'] last -
+== http://only4.tv/epg/epg.xml.gz: 114 matching channels, 1576 programmes
+    box-relax ['BOX Relax 4K'] last -
+    clarity4k-relaxkamin ['Clarity4K Города'] last 20261130000300 +0300
+    cineman-relax ['CineMan Relax 4K'] last 20261130150000 +0300
+    jk_FinF ['Infiniti: Между Молотом и Наковальней'] last -
+    relax-mm ['MM Relax HD'] last -
+    no_epg ['Baraza Music Relax TV HD'] last 20261130120000 +0300
+    tvoje-kino-relax ['Твоє Кіно Relax HD'] last 20261130081000 +0300
+    jk_Alf ['Joker: Альф'] last -
+    jk_Gostri_Kartuz ['Joker: Гострі Картузи'] last -
+    jk_Friends ['Joker: Друзі'] last -
+    House_ukr ['Joker: Доктор Хаус'] last -
+    jk_GoT ['Joker: Гра Престолів'] last -
+    jk_Sherlock ['Joker: Шерлок'] last -
+    jk_Vedmak ['Joker: Відьмак'] last -
+    jk_x_files ['Joker: Секретні Матеріали'] last -
+    jk_Poirot ['Joker: Пуаро Агати Крісті'] last -
+    jk_Dexter ['Joker: Декстер'] last -
+    jk_Castle ['Joker: Касл'] last -
+    jk_kosty ['Joker: Кістки'] last -
+    jk_Lie_To_Me ['Joker:Теорія Брехні'] last -
+    jk_sexsity ['Joker: Секс і Місто'] last -
+    jk_desperate_ukr ['Joker: Вітчайдушні Домогосподарки'] last -
+    jk_Colombo ['Joker: Коломбо'] last -
+    jk_Your_mother ['Joker: Як я Зустрів Вашу Маму'] last -
+    jk_Criminal ['Joker: Mислити як Злочинець'] last -
+    jk_mentalist ['Joker: Менталіст'] last -
+    jk_office ['Joker: Офіс'] last -
+    jk_Scrubs ['Joker: Клініка'] last -
+    jk_element ['Joker: Елементарно'] last -
+    jk_Black_Mirror ['Joker: Чорне Дзеркало'] last -
+    jk_South_Park ['Joker: Південний Парк'] last -
+    Simson ['Joker: Simpsons (UA)'] last -
+    jk_black_cloak ['Joker: Темний Плащ'] last -
+    jk_ducks ['Joker: Качині Історії'] last -
+    jk_panda ['Joker: Кунг-фу Панда'] last -
+    jk_Pepa_pig ['Joker: Свинка Пепа'] last -
+    jk_PAW_Patrol ['Joker: Щенячий Патруль'] last -
+    jk_fargo ['Joker: Фарго'] last -
+    gubka_bob ['Joker: Губка Боб'] last -
+    jk_grimm ['Joker: Грімм'] last -
+== http://api.ttvrun.one/ttv.xmltv.xml.gz: 6 matching channels, 354 programmes
+    ttv32002 ['Чебур ТВ - Пуаро'] last 20261201134830 +0300
+    ttv33136 ['JOKER Кэрри HD'] last 20261129161439 +0300
+    ttv33137 ['JOKER Осколки HD'] last 20261129160451 +0300
+    ttv33138 ['JOKER У меня очень плохое предчувствие HD'] last 20261129153210 +0300
+    ttv33139 ['JOKER Очень странные дела HD'] last 20261130012630 +0300
+    ttv33144 ['JOKER Уэнздей HD'] last 20261130023242 +0300
+== https://antifriz.tv/xmltv.xml.gz: 1 matching channels, 109 programmes
+    tvoe-kino-relax-ua-hd ['Твоє кіно. Relax HD'] last 20261130081000 +0300
+== http://topiptv.info/download/topiptv.xml.gz: 0 matching channels, 0 programmes
+== https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz: 8 matching channels, 777 programmes
+    RELAX.cz ['RELAX'] last 20261130230500 +0100
+    JK.24x7.News.in ['JK 24x7 News'] last 20261202235959 +0530
+    Jk.Samachar.News.24x7.in ['Jk Samachar News 24x7'] last -
+    JK.24X7.NEWS.in ['JK 24X7 NEWS'] last 20261130222500 +0530
+    TV.Relax.pl ['TV Relax'] last 20261202165500 -0600
+    Relax.sk ['Relax'] last -
+    Твоє.кіно..Relax.[UA-RU].ua ['Твоє кіно. Relax [UA-RU]'] last 20261130020500 +0200
+    Твоє.кіно..Relax.[UA-UA].ua ['Твоє кіно. Relax [UA-UA]'] last 20261130020500 +0200
+== https://iptvx.one/epg/epg.xml.gz: 179 matching channels, 1963 programmes
+    bear-tv-abendlicht-de-hd ['Bear TV Abendlicht DE HD', 'Bear TV Abendlicht DE'] last -
+    bear-tv-abendprogramm-de-hd ['Bear TV Abendprogramm DE HD', 'Bear TV Abendprogramm DE'] last -
+    bear-tv-abendzeit-de-hd ['Bear TV Abendzeit DE HD', 'Bear TV Abendzeit DE'] last -
+    bear-tv-archiv-de-hd ['Bear TV Archiv DE HD', 'Bear TV Archiv DE'] last -
+    bear-tv-augenblick-de-hd ['Bear TV Augenblick DE HD', 'Bear TV Augenblick DE'] last -
+    bear-tv-auswahl-de-hd ['Bear TV Auswahl DE HD', 'Bear TV Auswahl DE'] last -
+    bear-tv-blokbaster-tv-ru-uhd ['Bear TV Блокбастер ТВ RU UHD', 'Bear TV Блокбастер ТВ RU'] last -
+    bear-tv-buhne-de-hd ['Bear TV Bühne DE HD', 'Bear TV Bühne DE'] last -
+    bear-tv-chip-und-chap-de ['Bear TV Chip und Chap DE', 'Bear TV Chip und Chap'] last -
+    bear-tv-darkwing-duck-de ['Bear TV Darkwing Duck DE', 'Bear TV Darkwing Duck'] last -
+    bear-tv-deluxe-de-hd ['Bear TV Deluxe DE HD', 'Bear TV Deluxe DE'] last -
+    bear-tv-ditjachij-svit-ua-hd ['Bear TV Дитячий Світ UA HD', 'Bear TV Дитячий Світ UA'] last -
+    bear-tv-dobirka-filmiv-ua-hd ['Bear TV Добірка Фільмів UA HD', 'Bear TV Добірка Фільмів UA'] last -
+    bear-tv-domashnij-kinozal-ua-hd ['Bear TV Домашній Кінозал UA HD', 'Bear TV Домашній Кінозал UA'] last -
+    bear-tv-dumb-dangerous-il-hd ['Bear TV Dumb Dangerous IL HD', 'Bear TV Dumb Dangerous IL'] last -
+    bear-tv-ekran-24-ru-uhd ['Bear TV Экран 24 RU UHD', 'Bear TV Экран 24 RU'] last -
+    bear-tv-ekran-buduschego-ru-uhd ['Bear TV Экран Будущего RU UHD', 'Bear TV Экран Будущего RU'] last -
+    bear-tv-ekran-hit-ru-uhd ['Bear TV Экран Хит RU UHD', 'Bear TV Экран Хит RU'] last -
+    bear-tv-ekran-premium-ru-uhd ['Bear TV Экран Премиум RU UHD', 'Bear TV Экран Премиум RU'] last -
+    bear-tv-emotion-de-hd ['Bear TV Emotion DE HD', 'Bear TV Emotion DE'] last -
+    bear-tv-eretz-history-il-hd ['Bear TV Eretz History IL HD', 'Bear TV Eretz History IL'] last -
+    bear-tv-erlebniswelt-de-hd ['Bear TV Erlebniswelt DE HD', 'Bear TV Erlebniswelt DE'] last -
+    bear-tv-erzahlzeit-de-hd ['Bear TV Erzählzeit DE HD', 'Bear TV Erzählzeit DE'] last -
+    bear-tv-exklusiv-de-hd ['Bear TV Exklusiv DE HD', 'Bear TV Exklusiv DE'] last -
+    bear-tv-extra-de-hd ['Bear TV Extra DE HD', 'Bear TV Extra DE'] last -
+    bear-tv-film-kanal-ru-uhd ['Bear TV Фильм Канал RU UHD', 'Bear TV Фильм Канал RU'] last -
+    bear-tv-film-za-filmom-ua-hd ['Bear TV Фільм за Фільмом UA HD', 'Bear TV Фільм за Фільмом UA'] last -
+    bear-tv-filmekspress-ru-uhd ['Bear TV ФильмЭкспресс RU UHD', 'Bear TV ФильмЭкспресс RU'] last -
+    bear-tv-filmi-24-ua-hd ['Bear TV Фільми 24 UA HD', 'Bear TV Фільми 24 UA'] last -
+    bear-tv-filmmanija-ua-hd ['Bear TV ФільмМанія UA HD', 'Bear TV ФільмМанія UA'] last -
+    bear-tv-filmonavt-ru-uhd ['Bear TV Фильмонавт RU UHD', 'Bear TV Фильмонавт RU'] last -
+    bear-tv-filmovij-den-ua-hd ['Bear TV Фільмовий День UA HD', 'Bear TV Фільмовий День UA'] last -
+    bear-tv-filmovij-miks-ua-hd ['Bear TV Фільмовий Мікс UA HD', 'Bear TV Фільмовий Мікс UA'] last -
+    bear-tv-filmpotok-ru-uhd ['Bear TV ФильмПоток RU UHD', 'Bear TV ФильмПоток RU'] last -
+    bear-tv-filmzona-ru-uhd ['Bear TV ФильмЗона RU UHD', 'Bear TV ФильмЗона RU'] last -
+    bear-tv-galaktika-kino-ru-uhd ['Bear TV Галактика Кино RU UHD', 'Bear TV Галактика Кино RU'] last -
+    bear-tv-galerie-de-hd ['Bear TV Galerie DE HD', 'Bear TV Galerie DE'] last -
+    bear-tv-galil-front-il-hd ['Bear TV Galil Front IL HD', 'Bear TV Galil Front IL'] last -
+    bear-tv-geschichten-de-hd ['Bear TV Geschichten DE HD', 'Bear TV Geschichten DE'] last -
+    bear-tv-glanz-de-hd ['Bear TV Glanz DE HD', 'Bear TV Glanz DE'] last -
+== https://epg.pw/xmltv/epg_RU.xml.gz: 4 matching channels, 56 programmes
+    7005 ['Ланет Relax'] last 20261201000000 +0000
+    186263 ['CineMan Relax 4K'] last 20261201000000 +0000
+    407513 ['Твоє кіно. Relax'] last 20261201000000 +0000
+    573577 ['SkyCam Relax'] last 20261201000000 +0000
+== https://raw.githubusercontent.com/PSYSANICH777/israel-epg/main/guide.xml.gz: 0 matching channels, 0 programmes
+== https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz: 0 matching channels, 0 programmes
+== https://infabls.github.io/iptv-epg/epg.xml.gz: 0 matching channels, 0 programmes
+== http://www.teleguide.info/download/new3/xmltv.xml.gz: ERROR IncompleteRead IncompleteRead(32768 bytes read, 4274715 more expected)
+== https://iptv.pm/epg/epg.xml.gz: 220 matching channels, 4952 programmes
+    Xbear-tv-blokbaster-tv-ru-uhd ['Bear TV Блокбастер ТВ RU UHD'] last -
+    Xbear-tv-ekran-24-ru-uhd ['Bear TV Экран 24 RU UHD'] last -
+    Xbear-tv-ekran-buduschego-ru-uhd ['Bear TV Экран Будущего RU UHD'] last -
+    Xbear-tv-ekran-hit-ru-uhd ['Bear TV Экран Хит RU UHD'] last -
+    Xbear-tv-ekran-premium-ru-uhd ['Bear TV Экран Премиум RU UHD'] last -
+    Xbear-tv-film-kanal-ru-uhd ['Bear TV Фильм Канал RU UHD'] last -
+    Xbear-tv-filmekspress-ru-uhd ['Bear TV ФильмЭкспресс RU UHD'] last -
+    Xbear-tv-filmonavt-ru-uhd ['Bear TV Фильмонавт RU UHD'] last -
+    Xbear-tv-filmpotok-ru-uhd ['Bear TV ФильмПоток RU UHD'] last -
+    Xbear-tv-filmzona-ru-uhd ['Bear TV ФильмЗона RU UHD'] last -
+    Xbear-tv-galaktika-kino-ru-uhd ['Bear TV Галактика Кино RU UHD'] last -
+    Xbear-tv-hitovyj-ekran-ru-uhd ['Bear TV Хитовый Экран RU UHD'] last -
+    Xbear-tv-kadr-plus-ru-uhd ['Bear TV Кадр Плюс RU UHD'] last -
+    Xbear-tv-kinoarena-ru-uhd ['Bear TV КиноАрена RU UHD'] last -
+    Xbear-tv-kinobaza-ru-uhd ['Bear TV КиноБаза RU UHD'] last -
+    Xbear-tv-kinodom-ru-uhd ['Bear TV КиноДом RU UHD'] last -
+    Xbear-tv-kinodrajv-ru-uhd ['Bear TV КиноДрайв RU UHD'] last -
+    Xbear-tv-kinofokus-ru-uhd ['Bear TV КиноФокус RU UHD'] last -
+    Xbear-tv-kinogorizont-ru-uhd ['Bear TV КиноГоризонт RU UHD'] last -
+    Xbear-tv-kinoimperija-ru-uhd ['Bear TV КиноИмперия RU UHD'] last -
+    Xbear-tv-kinoklassika-ru-uhd ['Bear TV КиноКлассика RU UHD'] last -
+    Xbear-tv-kinolinija-ru-uhd ['Bear TV КиноЛиния RU UHD'] last -
+    Xbear-tv-kinomajak-ru-uhd ['Bear TV КиноМаяк RU UHD'] last -
+    Xbear-tv-kinomanija-ru-uhd ['Bear TV Киномания RU UHD'] last -
+    Xbear-tv-kinomarshrut-ru-uhd ['Bear TV КиноМаршрут RU UHD'] last -
+    Xbear-tv-kinomiks-ru-uhd ['Bear TV КиноМикс RU UHD'] last -
+    Xbear-tv-kinomir-ru-uhd ['Bear TV КиноМир RU UHD'] last -
+    Xbear-tv-kinonoch-ru-uhd ['Bear TV КиноНочь RU UHD'] last -
+    Xbear-tv-kinonova-ru-uhd ['Bear TV Кино Нова RU UHD'] last -
+    Xbear-tv-kinoorbita-ru-uhd ['Bear TV КиноОрбита RU UHD'] last -
+    Xbear-tv-kinoplaneta-ru-uhd ['Bear TV КиноПланета RU UHD'] last -
+    Xbear-tv-kinoportal-ru-uhd ['Bear TV КиноПортал RU UHD'] last -
+    Xbear-tv-kinopuls-ru-uhd ['Bear TV КиноПульс RU UHD'] last -
+    Xbear-tv-kinoritm-ru-uhd ['Bear TV КиноРитм RU UHD'] last -
+    Xbear-tv-kinosfera-ru-uhd ['Bear TV КиноСфера RU UHD'] last -
+    Xbear-tv-kinosvet-ru-uhd ['Bear TV КиноСвет RU UHD'] last -
+    Xbear-tv-kinovolna-ru-uhd ['Bear TV КиноВолна RU UHD'] last -
+    Xbear-tv-kinovremja-ru-uhd ['Bear TV КиноВремя RU UHD'] last -
+    Xbear-tv-kinozvezda-ru-uhd ['Bear TV КиноЗвезда RU UHD'] last -
+    Xbear-tv-legendy-ekrana-ru-uhd ['Bear TV Легенды Экрана RU UHD'] last -
+== https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz: 0 matching channels, 0 programmes
+== https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/guide.xml.gz: 0 matching channels, 0 programmes
+== http://uhd.bear-tv.net:8080/bear_uhd/epg.xml: ERROR HTTPError HTTP Error 404: Not Found
+== http://uhd.bear-tv.net:8080/beear_uhd_ru_hd_ua/epg.xml: 100 matching channels, 38708 programmes
+    000101_MegaKadr ['Bear TV МегаКадр RU UHD'] last 20261117225758 +0000
+    000102_GoldenScreen ['Bear TV Золотой Экран RU UHD'] last 20261118010957 +0000
+    000104_KinoTime ['Bear TV КиноВремя RU UHD'] last 20261117164359 +0000
+    000105_SerialWorld ['Bear TV КиноМир RU UHD'] last 20261118015423 +0000
+    000109_SerialHit ['Bear TV Хитовый Экран RU UHD'] last 20261117192045 +0000
+    000110_Filmonavt ['Bear TV Фильмонавт RU UHD'] last 20261117232040 +0000
+    000113_KinoHorizon ['Bear TV КиноГоризонт RU UHD'] last 20261118035400 +0000
+    000115_SyuzhetTV ['Bear TV Сюжет ТВ RU UHD'] last 20261118040801 +0000
+    000116_KadrPlus ['Bear TV Кадр Плюс RU UHD'] last 20261117185117 +0000
+    000117_KinoPulse ['Bear TV КиноПульс RU UHD'] last 20261117225343 +0000
+    000121_Ekran24 ['Bear TV Экран 24 RU UHD'] last 20261118053804 +0000
+    000130_NightSeans ['Bear TV Ночной Сеанс RU UHD'] last 20261117194422 +0000
+    000131_PremiereLive ['Bear TV Премьера Live RU UHD'] last 20261117235618 +0000
+    000132_KinoMarshrut ['Bear TV КиноМаршрут RU UHD'] last 20261118052016 +0000
+    000133_LegendsEkrana ['Bear TV Легенды Экрана RU UHD'] last 20261117160524 +0000
+    000135_MovieWave ['Bear TV КиноВолна RU UHD'] last 20261117155236 +0000
+    000137_CinemaOrbit ['Bear TV КиноОрбита RU UHD'] last 20261117112425 +0000
+    000139_FilmGalaxy ['Bear TV Галактика Кино RU UHD'] last 20261117140327 +0000
+    000141_KinoSphere ['Bear TV КиноСфера RU UHD'] last 20261117225552 +0000
+    000143_KinoDrive ['Bear TV КиноДрайв RU UHD'] last 20261117153422 +0000
+    000144_BlockbusterTV ['Bear TV Блокбастер ТВ RU UHD'] last 20261118082549 +0000
+    000199_FilmKanal ['Bear TV Фильм Канал RU UHD'] last 20261118045352 +0000
+    000201_KinoLine ['Bear TV КиноЛиния RU UHD'] last 20261117172443 +0000
+    000202_MovieStar ['Bear TV КиноЗвезда RU UHD'] last 20261117183241 +0000
+    000203_KinoArena ['Bear TV КиноАрена RU UHD'] last 20261118024531 +0000
+    000204_EkranFuture ['Bear TV Экран Будущего RU UHD'] last 20261117205253 +0000
+    000205_CinemaNova ['Bear TV Кино Нова RU UHD'] last 20261117233635 +0000
+    000206_KinoFocus ['Bear TV КиноФокус RU UHD'] last 20261118001046 +0000
+    000207_FilmPotok ['Bear TV ФильмПоток RU UHD'] last 20261117223336 +0000
+    000208_KinoMix ['Bear TV КиноМикс RU UHD'] last 20261118072740 +0000
+    000209_KinoClassic ['Bear TV КиноКлассика RU UHD'] last 20261118050915 +0000
+    000210_SuperSeans ['Bear TV СуперСеанс RU UHD'] last 20261117234947 +0000
+    000211_HDKinoDom ['Bear TV КиноДом RU UHD'] last 20261118000428 +0000
+    000212_KinoPlanet ['Bear TV КиноПланета RU UHD'] last 20261118011143 +0000
+    000213_MovieNight ['Bear TV КиноНочь RU UHD'] last 20261118011259 +0000
+    000214_KinoPortal ['Bear TV КиноПортал RU UHD'] last 20261117190348 +0000
+    000215_EkranPremium ['Bear TV Экран Премиум RU UHD'] last 20261118020942 +0000
+    000216_KinoSvet ['Bear TV КиноСвет RU UHD'] last 20261117233554 +0000
+    000217_FilmExpress ['Bear TV ФильмЭкспресс RU UHD'] last 20261117231405 +0000
+    000218_SerialPark ['Bear TV Парк Кино RU UHD'] last 20261118000152 +0000
+== http://de.bear-tv.net:8080/beear_tv_de_il_hd/epg.xml: 72 matching channels, 49017 programmes
+    000001_BearTV_Tel_Aviv_Noir_IL_HD ['Bear TV Tel Aviv Noir IL HD'] last 20261117142836 +0000
+    000002_BearTV_Yafo_Crime_IL_HD ['Bear TV Yafo Crime IL HD'] last 20261117150156 +0000
+    000003_BearTV_Street_Justice_IL_HD ['Bear TV Street Justice IL HD'] last 20261117162934 +0000
+    000004_BearTV_Hostage_Files_IL_HD ['Bear TV Hostage Files IL HD'] last 20261117154535 +0000
+    000005_BearTV_Negev_Edge_IL_HD ['Bear TV Negev Edge IL HD'] last 20261117163946 +0000
+    000006_BearTV_Sababa_Comedy_IL_HD ['Bear TV Sababa Comedy IL HD'] last 20261117154109 +0000
+    000007_BearTV_Dumb_Dangerous_IL_HD ['Bear TV Dumb Dangerous IL HD'] last 20261117144520 +0000
+    000008_BearTV_Israeli_Madness_IL_HD ['Bear TV Israeli Madness IL HD'] last 20261117153422 +0000
+    000009_BearTV_Shalom_Laughs_IL_HD ['Bear TV Shalom Laughs IL HD'] last 20261117155549 +0000
+    000010_BearTV_Shabbat_Stories_IL_HD ['Bear TV Shabbat Stories IL HD'] last 20261117151727 +0000
+    000011_BearTV_Jerusalem_Souls_IL_HD ['Bear TV Jerusalem Souls IL HD'] last 20261117154807 +0000
+    000012_BearTV_Love_in_Tel_Aviv_IL_HD ['Bear TV Love in Tel Aviv IL HD'] last 20261117150419 +0000
+    000013_BearTV_Kinneret_Light_IL_HD ['Bear TV Kinneret Light IL HD'] last 20261117150603 +0000
+    000014_BearTV_Palmach_Legacy_IL_HD ['Bear TV Palmach Legacy IL HD'] last 20261117155233 +0000
+    000015_BearTV_Eretz_History_IL_HD ['Bear TV Eretz History IL HD'] last 20261117153921 +0000
+    000016_BearTV_Galil_Front_IL_HD ['Bear TV Galil Front IL HD'] last 20261117150611 +0000
+    000017_BearTV_Iron_Dome_IL_HD ['Bear TV Iron Dome IL HD'] last 20261117145525 +0000
+    000018_BearTV_Start_Up_Nation_IL_HD ['Bear TV Start-Up Nation IL HD'] last 20261117150848 +0000
+    000019_BearTV_Knesset_Kibbutz_IL_HD ['Bear TV Knesset Kibbutz IL HD'] last 20261117155913 +0000
+    000020_BearTV_Holy_Land_Cinema_IL_HD ['Bear TV Holy Land Cinema IL HD'] last 20261117195022 +0000
+    BearTV_Abendlicht_DE_HD ['Bear TV Abendlicht DE HD'] last 20261117193432 +0000
+    BearTV_Abendprogramm_DE_HD ['Bear TV Abendprogramm DE HD'] last 20261117213815 +0000
+    BearTV_Abendzeit_DE_HD ['Bear TV Abendzeit DE HD'] last 20261117204222 +0000
+    BearTV_Archiv_DE_HD ['Bear TV Archiv DE HD'] last 20261117193306 +0000
+    BearTV_Augenblick_DE_HD ['Bear TV Augenblick DE HD'] last 20261117210520 +0000
+    BearTV_Auswahl_DE_HD ['Bear TV Auswahl DE HD'] last 20261117163100 +0000
+    BearTV_Buehne_DE_HD ['Bear TV Bühne DE HD'] last 20261117183402 +0000
+    BearTV_Chip_und_Chap_DE ['Bear TV Chip und Chap DE'] last 20261117141917 +0000
+    BearTV_Darkwing_Duck_DE ['Bear TV Darkwing Duck DE'] last 20261117153239 +0000
+    BearTV_Deluxe_DE_HD ['Bear TV Deluxe DE HD'] last 20261117222226 +0000
+    BearTV_Emotion_DE_HD ['Bear TV Emotion DE HD'] last 20261117210741 +0000
+    BearTV_Erlebniswelt_DE_HD ['Bear TV Erlebniswelt DE HD'] last 20261117150451 +0000
+    BearTV_Erzaehlzeit_DE_HD ['Bear TV Erzählzeit DE HD'] last 20261117194927 +0000
+    BearTV_Exklusiv_DE_HD ['Bear TV Exklusiv DE HD'] last 20261117221209 +0000
+    BearTV_Extra_DE_HD ['Bear TV Extra DE HD'] last 20261117183537 +0000
+    BearTV_Galerie_DE_HD ['Bear TV Galerie DE HD'] last 20261117225016 +0000
+    BearTV_Geschichten_DE_HD ['Bear TV Geschichten DE HD'] last 20261117204859 +0000
+    BearTV_Glanz_DE_HD ['Bear TV Glanz DE HD'] last 20261117161357 +0000
+    BearTV_Goldstuecke_DE_HD ['Bear TV Goldstücke DE HD'] last 20261117215157 +0000
+    BearTV_Grosse_Buehne_DE_HD ['Bear TV Große Bühne DE HD'] last 20261117212600 +0000
+== http://epg.iptvcinema.ru/epg.gz: 189 matching channels, 4346 programmes
+    6708 ['BOX Relax 4K'] last 20261130000000 +0300
+    5573 ['MM Relax HD', 'минимакс-relax HD 30 FPS'] last -
+    93260 ['CineMan Relax 4K'] last 20261130102120 +0300
+    11922 ['Твоє Кіно Relax HD UA'] last 20261130012500 +0300
+    3893 ['TJK TV', 'TJK TV HD TR'] last -
+    relax-mm ['MM Relax HD'] last -
+    16680 ['Play-X Пуаро'] last 20261112033439 +0000
+    skycam_relax ['SkyCam Relax'] last 20261201035753 +0500
+    bear-tv-abendlicht-de-hd ['Bear TV Abendlicht DE HD', 'Bear TV Abendlicht DE'] last -
+    bear-tv-abendprogramm-de-hd ['Bear TV Abendprogramm DE HD', 'Bear TV Abendprogramm DE'] last -
+    bear-tv-abendzeit-de-hd ['Bear TV Abendzeit DE HD', 'Bear TV Abendzeit DE'] last -
+    bear-tv-archiv-de-hd ['Bear TV Archiv DE HD', 'Bear TV Archiv DE'] last -
+    bear-tv-augenblick-de-hd ['Bear TV Augenblick DE HD', 'Bear TV Augenblick DE'] last -
+    bear-tv-auswahl-de-hd ['Bear TV Auswahl DE HD', 'Bear TV Auswahl DE'] last -
+    bear-tv-blokbaster-tv-ru-uhd ['Bear TV Блокбастер ТВ RU UHD', 'Bear TV Блокбастер ТВ RU'] last -
+    bear-tv-buhne-de-hd ['Bear TV Bühne DE HD', 'Bear TV Bühne DE'] last -
+    bear-tv-chip-und-chap-de ['Bear TV Chip und Chap DE', 'Bear TV Chip und Chap'] last -
+    bear-tv-darkwing-duck-de ['Bear TV Darkwing Duck DE', 'Bear TV Darkwing Duck'] last -
+    bear-tv-deluxe-de-hd ['Bear TV Deluxe DE HD', 'Bear TV Deluxe DE'] last -
+    bear-tv-ditjachij-svіt-ua-hd ['Bear TV Дитячий Світ UA HD', 'Bear TV Дитячий Світ UA'] last -
+    bear-tv-dobіrka-fіlmіv-ua-hd ['Bear TV Добірка Фільмів UA HD', 'Bear TV Добірка Фільмів UA'] last -
+    bear-tv-domashnіj-kіnozal-ua-hd ['Bear TV Домашній Кінозал UA HD', 'Bear TV Домашній Кінозал UA'] last -
+    bear-tv-dumb-dangerous-il-hd ['Bear TV Dumb Dangerous IL HD', 'Bear TV Dumb Dangerous IL'] last -
+    bear-tv-ekran-24-ru-uhd ['Bear TV Экран 24 RU UHD', 'Bear TV Экран 24 RU'] last -
+    bear-tv-ekran-buduschego-ru-uhd ['Bear TV Экран Будущего RU UHD', 'Bear TV Экран Будущего RU'] last -
+    bear-tv-ekran-hit-ru-uhd ['Bear TV Экран Хит RU UHD', 'Bear TV Экран Хит RU'] last -
+    bear-tv-ekran-premium-ru-uhd ['Bear TV Экран Премиум RU UHD', 'Bear TV Экран Премиум RU'] last -
+    bear-tv-emotion-de-hd ['Bear TV Emotion DE HD', 'Bear TV Emotion DE'] last -
+    bear-tv-eretz-history-il-hd ['Bear TV Eretz History IL HD', 'Bear TV Eretz History IL'] last -
+    bear-tv-erlebniswelt-de-hd ['Bear TV Erlebniswelt DE HD', 'Bear TV Erlebniswelt DE'] last -
+    bear-tv-erzahlzeit-de-hd ['Bear TV Erzählzeit DE HD', 'Bear TV Erzählzeit DE'] last -
+    bear-tv-exklusiv-de-hd ['Bear TV Exklusiv DE HD', 'Bear TV Exklusiv DE'] last -
+    bear-tv-extra-de-hd ['Bear TV Extra DE HD', 'Bear TV Extra DE'] last -
+    bear-tv-film-kanal-ru-uhd ['Bear TV Фильм Канал RU UHD', 'Bear TV Фильм Канал RU'] last -
+    bear-tv-filmekspress-ru-uhd ['Bear TV ФильмЭкспресс RU UHD', 'Bear TV ФильмЭкспресс RU'] last -
+    bear-tv-filmonavt-ru-uhd ['Bear TV Фильмонавт RU UHD', 'Bear TV Фильмонавт RU'] last -
+    bear-tv-filmpotok-ru-uhd ['Bear TV ФильмПоток RU UHD', 'Bear TV ФильмПоток RU'] last -
+    bear-tv-filmzona-ru-uhd ['Bear TV ФильмЗона RU UHD', 'Bear TV ФильмЗона RU'] last -
+    bear-tv-fіlm-za-fіlmom-ua-hd ['Bear TV Фільм за Фільмом UA HD', 'Bear TV Фільм за Фільмом UA'] last -
+    bear-tv-fіlmi-24-ua-hd ['Bear TV Фільми 24 UA HD', 'Bear TV Фільми 24 UA'] last -
+== https://epg.tvoetv.io/api/epg.xml.gz: 11 matching channels, 4126 programmes
+    cineman-relax ['CineMan Relax 4K'] last 20261130140000 +0200
+    tvoetv_cz_channel:pohoda ['Relax TV'] last 20261205062000 +0200
+    tvoje-kino-relax ['Твоє кіно. Relax'] last 20261130071000 +0200
+    jk_Flintstones ['Joker: Флінстоуни'] last 20261128020755 +0200
+    jk_GoT ['Joker: Гра престолів'] last 20261128023827 +0200
+    jk_PAW_Patrol ['Joker: Щенячий патруль'] last 20261128022140 +0200
+    jk_ledi_Bag ['Joker: Леді Баг і Супер кіт'] last 20261128020335 +0200
+    jk_Gravity_Falls ['Joker: Гравіті Фолз'] last 20261128021214 +0200
+    jk_Chip_Dale ['Joker: Чіп і Дейл'] last 20261128020711 +0200
+    jk_Dexter ['Joker: Декстер'] last 20261128020655 +0200
+    box-relax ['BOX Relax 4K'] last -
+== http://epg.streaming-elbrus.su/xmltv/epg.xml.gz: 3 matching channels, 122 programmes
+    elb558 ['MM Relax HD'] last -
+    elb582 ['CineMan Relax 4K'] last 20261203122150 +0300
+    elb3591 ['BOX Relax 4K'] last -
+== http://epg.cdntv.online/full.xml.gz: 1 matching channels, 139 programmes
+    1629 ['CineMan Relax 4K'] last 20261207072520 +0300
+== https://tvboom.tv/epg/epg.xml.gz: 1 matching channels, 13 programmes
+    Xbox-relax ['BOX Relax 4K'] last 20261010160000 +0300
+== http://epg.team/tvteam.xml.3.1: 128 matching channels, 6705 programmes
+    ch3504 ['Joker:Пуститися Берега'] last 20261128002249 +0000
+    ch3581 ['Joker:Стівен Кінг'] last 20261128002717 +0000
+    ch3532 ['Joker:Драма'] last 20261128013506 +0000
+    ch3507 ['Joker:Величне Століття'] last 20261128002720 +0000
+    ch3487 ['Joker: CSI: Місце злочину Маямі'] last 20261128003622 +0000
+    ch3476 ['Joker: Доктор Хаус'] last 20261128003252 +0000
+    ch3547 ['Joker:Чорне Дзеркало'] last 20261128010902 +0000
+    ch3496 ['Joker:Твін Пікс'] last 20261128005638 +0000
+    ch3515 ['Joker:Сімянин Гріфіни'] last 20261128000035 +0000
+    ch3483 ['Joker: Футурама'] last 20261128000755 +0000
+    ch3561 ['Joker:Мультколекція'] last 20261128000557 +0000
+    ch3579 ['Joker:Найкращі американські режисери 2'] last 20261128004423 +0000
+    ch3550 ['Joker:Убивства в Одній Будівлі'] last 20261128000815 +0000
+    ch3500 ['Joker:Касл'] last 20261128002850 +0000
+    ch3489 ['Joker: Гра Престолів'] last 20261128003827 +0000
+    ch3557 ['Joker:Героi'] last 20261128003635 +0000
+    ch3558 ['Joker:Fitness'] last 20261128001013 +0000
+    ch3565 ['Joker:Аладдін'] last 20261128000039 +0000
+    ch3530 ['Joker:Рік і Морті'] last 20261128000210 +0000
+    ch3568 ['Joker:Том і Джері'] last 20261128011135 +0000
+    ch3563 ['Joker:Ліло і Стіч'] last 20261128000408 +0000
+    ch3505 ['Joker:Мел Гіпсон'] last 20261128015911 +0000
+    ch3475 ['Joker: Останні з Нас'] last 20261128001548 +0000
+    ch3582 ['Joker:Рассел Кроу'] last 20261128010945 +0000
+    ch3533 ['Joker:Фінеас і Ферб'] last 20261128001930 +0000
+    ch3484 ['Joker: Качині історії'] last 20261128000053 +0000
+    ch3569 ['Joker:Клуб Винкс'] last 20261128000735 +0000
+    ch3473 ['Joker: Simpsons UA'] last 20261128001006 +0000
+    ch3528 ['Joker:Mислити як Злочинець'] last 20261128001545 +0000
+    ch3511 ['Joker:Коломбо'] last 20261128005126 +0000
+    ch3585 ['Joker:Джерард Батлер'] last 20261128014157 +0000
+    ch3577 ['Joker:Джеймс Кемерон'] last 20261128012438 +0000
+    ch3485 ['Joker: CSI: Місце злочину Нью-Йорк'] last 20261128000042 +0000
+    ch3499 ['Joker:Декстер'] last 20261128000655 +0000
+    ch3521 ['Joker:Теорія Великого Вибуху'] last 20261128000137 +0000
+    ch3526 ['Joker:Серіал'] last 20261128002032 +0000
+    ch3495 ['Joker:Леді Баг і Супер Кіт'] last 20261128000335 +0000
+    ch3474 ['Joker: Wednesday'] last 20261128000920 +0000
+    ch3523 ['Joker:Cinema 2'] last 20261128012504 +0000
+    ch3591 ['Joker:Леонардо Ді Капріо'] last 20261128015800 +0000
+== https://teleguide.info/download/new3/xmltv.xml.gz: ERROR IncompleteRead IncompleteRead(32768 bytes read, 4274715 more expected)
+== http://s1.tvshka.net/epg/xmltv.xml.gz: ERROR URLError <urlopen error [Errno -2] Name or service not known>
+== http://stb.shara-tv.org/epg/epgtv.xml.gz: ERROR URLError <urlopen error [Errno -2] Name or service not known>
+== http://st.kineskop.tv/epg.xml.gz: ERROR HTTPError HTTP Error 404: Not Found
+== https://iptvx.one/EPG: 179 matching channels, 1963 programmes
+    bear-tv-abendlicht-de-hd ['Bear TV Abendlicht DE HD', 'Bear TV Abendlicht DE'] last -
+    bear-tv-abendprogramm-de-hd ['Bear TV Abendprogramm DE HD', 'Bear TV Abendprogramm DE'] last -
+    bear-tv-abendzeit-de-hd ['Bear TV Abendzeit DE HD', 'Bear TV Abendzeit DE'] last -
+    bear-tv-archiv-de-hd ['Bear TV Archiv DE HD', 'Bear TV Archiv DE'] last -
+    bear-tv-augenblick-de-hd ['Bear TV Augenblick DE HD', 'Bear TV Augenblick DE'] last -
+    bear-tv-auswahl-de-hd ['Bear TV Auswahl DE HD', 'Bear TV Auswahl DE'] last -
+    bear-tv-blokbaster-tv-ru-uhd ['Bear TV Блокбастер ТВ RU UHD', 'Bear TV Блокбастер ТВ RU'] last -
+    bear-tv-buhne-de-hd ['Bear TV Bühne DE HD', 'Bear TV Bühne DE'] last -
+    bear-tv-chip-und-chap-de ['Bear TV Chip und Chap DE', 'Bear TV Chip und Chap'] last -
+    bear-tv-darkwing-duck-de ['Bear TV Darkwing Duck DE', 'Bear TV Darkwing Duck'] last -
+    bear-tv-deluxe-de-hd ['Bear TV Deluxe DE HD', 'Bear TV Deluxe DE'] last -
+    bear-tv-ditjachij-svit-ua-hd ['Bear TV Дитячий Світ UA HD', 'Bear TV Дитячий Світ UA'] last -
+    bear-tv-dobirka-filmiv-ua-hd ['Bear TV Добірка Фільмів UA HD', 'Bear TV Добірка Фільмів UA'] last -
+    bear-tv-domashnij-kinozal-ua-hd ['Bear TV Домашній Кінозал UA HD', 'Bear TV Домашній Кінозал UA'] last -
+    bear-tv-dumb-dangerous-il-hd ['Bear TV Dumb Dangerous IL HD', 'Bear TV Dumb Dangerous IL'] last -
+    bear-tv-ekran-24-ru-uhd ['Bear TV Экран 24 RU UHD', 'Bear TV Экран 24 RU'] last -
+    bear-tv-ekran-buduschego-ru-uhd ['Bear TV Экран Будущего RU UHD', 'Bear TV Экран Будущего RU'] last -
+    bear-tv-ekran-hit-ru-uhd ['Bear TV Экран Хит RU UHD', 'Bear TV Экран Хит RU'] last -
+    bear-tv-ekran-premium-ru-uhd ['Bear TV Экран Премиум RU UHD', 'Bear TV Экран Премиум RU'] last -
+    bear-tv-emotion-de-hd ['Bear TV Emotion DE HD', 'Bear TV Emotion DE'] last -
+    bear-tv-eretz-history-il-hd ['Bear TV Eretz History IL HD', 'Bear TV Eretz History IL'] last -
+    bear-tv-erlebniswelt-de-hd ['Bear TV Erlebniswelt DE HD', 'Bear TV Erlebniswelt DE'] last -
+    bear-tv-erzahlzeit-de-hd ['Bear TV Erzählzeit DE HD', 'Bear TV Erzählzeit DE'] last -
+    bear-tv-exklusiv-de-hd ['Bear TV Exklusiv DE HD', 'Bear TV Exklusiv DE'] last -
+    bear-tv-extra-de-hd ['Bear TV Extra DE HD', 'Bear TV Extra DE'] last -
+    bear-tv-film-kanal-ru-uhd ['Bear TV Фильм Канал RU UHD', 'Bear TV Фильм Канал RU'] last -
+    bear-tv-film-za-filmom-ua-hd ['Bear TV Фільм за Фільмом UA HD', 'Bear TV Фільм за Фільмом UA'] last -
+    bear-tv-filmekspress-ru-uhd ['Bear TV ФильмЭкспресс RU UHD', 'Bear TV ФильмЭкспресс RU'] last -
+    bear-tv-filmi-24-ua-hd ['Bear TV Фільми 24 UA HD', 'Bear TV Фільми 24 UA'] last -
+    bear-tv-filmmanija-ua-hd ['Bear TV ФільмМанія UA HD', 'Bear TV ФільмМанія UA'] last -
+    bear-tv-filmonavt-ru-uhd ['Bear TV Фильмонавт RU UHD', 'Bear TV Фильмонавт RU'] last -
+    bear-tv-filmovij-den-ua-hd ['Bear TV Фільмовий День UA HD', 'Bear TV Фільмовий День UA'] last -
+    bear-tv-filmovij-miks-ua-hd ['Bear TV Фільмовий Мікс UA HD', 'Bear TV Фільмовий Мікс UA'] last -
+    bear-tv-filmpotok-ru-uhd ['Bear TV ФильмПоток RU UHD', 'Bear TV ФильмПоток RU'] last -
+    bear-tv-filmzona-ru-uhd ['Bear TV ФильмЗона RU UHD', 'Bear TV ФильмЗона RU'] last -
+    bear-tv-galaktika-kino-ru-uhd ['Bear TV Галактика Кино RU UHD', 'Bear TV Галактика Кино RU'] last -
+    bear-tv-galerie-de-hd ['Bear TV Galerie DE HD', 'Bear TV Galerie DE'] last -
+    bear-tv-galil-front-il-hd ['Bear TV Galil Front IL HD', 'Bear TV Galil Front IL'] last -
+    bear-tv-geschichten-de-hd ['Bear TV Geschichten DE HD', 'Bear TV Geschichten DE'] last -
+    bear-tv-glanz-de-hd ['Bear TV Glanz DE HD', 'Bear TV Glanz DE'] last -
+== http://epg.g-cdn.app/xmltv.xml.gz: ERROR HTTPError HTTP Error 403: Forbidden
+== http://epg.one/epg2.xml.gz: 5 matching channels, 320 programmes
+    6708 ['BOX Relax 4K'] last 20261206000000 +0300
+    5573 ['MM Relax HD', 'минимакс-relax HD 30 FPS'] last -
+    93260 ['CineMan Relax 4K'] last 20261206012050 +0300
+    11922 ['Твоє Кіно Relax HD UA'] last 20261130081000 +0300
+    3893 ['TJK TV', 'TJK TV HD TR'] last -
+== http://dortmundez.ucoz.net/epg/epg.xml.gz: ERROR HTTPError HTTP Error 404: Not Found
