@@ -64,7 +64,10 @@ jobs:
           wc -l iptv-db/data/logos.csv
 
       - name: Build guide
-        run: python build.py --out public/epg.xml.gz
+        run: >
+          python build.py --out public/epg.xml.gz
+          --extra-m3u https://raw.githubusercontent.com/${{ github.repository }}/en/en.m3u
+          --extra-sources https://raw.githubusercontent.com/${{ github.repository }}/en/report.json
 
       # Dark logos -> white copies (visible on the player's dark background). A failure keeps the guide as is.
       - name: Light logos

@@ -171,6 +171,33 @@ def load_channels(path):
     return groups, adult
 
 
+def add_m3u_channels(path_or_url, groups):
+    """Extra channels from an M3U (e.g. the English playlist, branch en): name, tvg-id, group-title."""
+    n = 0
+    try:
+        if re.match(r'https?://', path_or_url):
+            req = urllib.request.Request(path_or_url, headers={'User-Agent': 'Mozilla/5.0 (tv-epg builder)'})
+            text = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
+        elif os.path.exists(path_or_url):
+            text = open(path_or_url, encoding='utf-8-sig').read()
+        else:
+            return 0
+    except Exception as e:
+        print(f'extra m3u {path_or_url}: {e}', flush=True)
+        return 0
+    for m in re.finditer(r'#EXTINF[^\n]*?tvg-id="([^"]*)"[^\n]*?group-title="([^"]*)"[^\n]*,([^\n]+)', text):
+        tvg, grp, name = m.group(1).strip(), m.group(2), m.group(3).strip()
+        k = canon_key(name, False) or 'name:' + name
+        g = groups.get(k) or groups.setdefault(k, Group(k))
+        if name not in g.names:
+            g.names.append(name)
+        if tvg and tvg not in g.ids:
+            g.ids.append(tvg)
+        g.group = g.group or grp
+        n += 1
+    return n
+
+
 def load_aliases(path, groups):
     """aliases.csv: name,channel -- Alexey's own names in OTT Navigator, added as display-name."""
     n = 0
@@ -477,9 +504,19 @@ def build(args):
             by_id.setdefault(i, g)
     print(f'channels: {len(groups)} unique (adult skipped: {adult})', flush=True)
     print(f'aliases added: {load_aliases(args.aliases, groups)}', flush=True)
+    for x in args.extra_m3u or []:
+        print(f'extra channels from {x}: {add_m3u_channels(x, groups)}', flush=True)
 
     work = tempfile.mkdtemp(prefix='epg-')
     sources = [(u, u) for u in read_sources(args.sources)]
+    for x in args.extra_sources or []:  # e.g. report.json of the English playlist: its guides (i.mjh.nz, Tubi)
+        try:
+            req = urllib.request.Request(x, headers={'User-Agent': 'Mozilla/5.0 (tv-epg builder)'})
+            for u in json.loads(urllib.request.urlopen(req, timeout=60).read()).get('epg', []):
+                if u not in [a for a, _ in sources]:
+                    sources.append((u, u))
+        except Exception as e:
+            print(f'extra sources {x}: {e}', flush=True)
     if os.path.isdir(args.grab_dir):
         for fn in sorted(os.listdir(args.grab_dir)):
             if fn.endswith(('.xml', '.xml.gz')):
@@ -696,6 +733,8 @@ def main():
     p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
     p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
     p.add_argument('--placeholders', default=os.path.join(HERE, 'placeholders.csv'))
+    p.add_argument('--extra-m3u', action='append', help='more channels from an M3U file or URL')
+    p.add_argument('--extra-sources', action='append', help='JSON with "epg": [guide URLs]')
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
     p.add_argument('--logos', default=os.path.join(HERE, 'logos.csv'))
     p.add_argument('--iptvorg', default=os.path.join(HERE, 'iptv-db'))
