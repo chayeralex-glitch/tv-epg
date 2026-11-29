@@ -397,6 +397,51 @@ def find_iptvorg(g, org):
     return ''
 
 
+# ---------- cinema channels without any guide: a constant "what is on" programme ----------
+# 29.11 (Alexey): JOKER / jk_ / Bear TV cinema channels exist in sources only by name, with no programmes.
+# A real guide, when a source has one, always wins: placeholders are made only for channels left without it.
+CINEMA_GROUP = re.compile(r'кинозал|кінозал', re.I)
+CINEMA_NAME = re.compile(r'^(jk[ _]|joker\b|bear tv\b)', re.I)
+_CIN_PREFIX = re.compile(r'^(jk[ _]+|joker\s*:?\s*|bear tv\s+)', re.I)
+_CIN_SUFFIX = re.compile(r'(\s+(uhd|fhd|hd|4k|ua|ru|de|il))+\s*$', re.I)
+
+
+def is_cinema(g):
+    return bool(CINEMA_GROUP.search(g.group or '')) or any(CINEMA_NAME.search(n) for n in g.names)
+
+
+def cinema_title(g):
+    nm = next((n for n in g.names if not n.lower().startswith('jk_')), g.names[0])
+    t = _CIN_SUFFIX.sub('', _CIN_PREFIX.sub('', nm).replace('_', ' ')).strip()
+    return t or nm
+
+
+def load_placeholders(path):
+    """placeholders.csv: name,title,desc -- own text for a cinema channel (name = any channel name)."""
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                k = name_key(r.get('name') or '')
+                if k:
+                    out[k] = ((r.get('title') or '').strip(), (r.get('desc') or '').strip())
+    return out
+
+
+def placeholder_programmes(ids, title, desc, frm, to, block=240):
+    """4-hour blocks covering [frm, to) minutes (UTC), aligned to the block."""
+    t = frm - frm % block
+    while t < to:
+        a = dt.datetime.fromtimestamp(t * 60, dt.timezone.utc).strftime('%Y%m%d%H%M%S +0000')
+        b = dt.datetime.fromtimestamp((t + block) * 60, dt.timezone.utc).strftime('%Y%m%d%H%M%S +0000')
+        for i in ids:
+            el = ET.Element('programme', start=a, stop=b, channel=i)
+            ET.SubElement(el, 'title', lang='ru').text = title
+            ET.SubElement(el, 'desc', lang='ru').text = desc
+            yield ET.tostring(el, encoding='unicode')
+        t += block
+
+
 def family(src):
     if src.startswith('grab:'):
         return src
@@ -549,12 +594,15 @@ def build(args):
                         icons += 1
                     out.write(ET.tostring(ch, encoding='unicode') + '\n')
                 wanted.setdefault(c['path'], {}).setdefault(c['id'], []).extend(ids)
-            # channels without a guide: logo only, so the player still shows it
+            # channels without a guide: logo only, so the player still shows it;
+            # cinema channels also get a constant "what is on" programme
+            holders, own_text = [], load_placeholders(args.placeholders)
             for key, g in groups.items():
                 if key in picks:
                     continue
                 icon = find_logo(g, logo_tree, logo_over)
-                if not icon:
+                cinema = is_cinema(g)
+                if not icon and not cinema:
                     continue
                 ids = [i for i in (g.ids or [g.names[0]]) if i not in used]
                 if not ids:
@@ -564,10 +612,23 @@ def build(args):
                     ch = ET.Element('channel', id=i)
                     for nm in g.names:
                         ET.SubElement(ch, 'display-name').text = nm
-                    ET.SubElement(ch, 'icon', src=icon)
+                    if icon:
+                        ET.SubElement(ch, 'icon', src=icon)
+                        icons += 1
                     out.write(ET.tostring(ch, encoding='unicode') + '\n')
-                    icons += 1
-                logo_only += 1
+                if cinema:
+                    title0 = cinema_title(g)
+                    own = next((own_text[k] for k in (name_key(n) for n in g.names) if k in own_text), ('', ''))
+                    title = own[0] or f'«{title0}» — нонстоп'
+                    desc = own[1] or (f'Кинозал: «{title0}» круглосуточно. Точного расписания у канала нет '
+                                      f'— это постоянная запись нашего телегида.')
+                    holders.append((ids, title, desc))
+                elif icon:
+                    logo_only += 1
+            for ids, title, desc in holders:
+                for line in placeholder_programmes(ids, title, desc, NOW_MIN - 360, NOW_MIN + 3 * 1440):
+                    out.write(line + '\n')
+                    programmes += 1
             for path, chans in wanted.items():
                 with open_any(path) as f:
                     ctx = ET.iterparse(f, events=('start', 'end'))
@@ -592,7 +653,7 @@ def build(args):
         il = [g for g in groups.values() if g.il]
         summary = {
             'built_utc': NOW.strftime('%Y-%m-%d %H:%M'),
-            'channels_total': len(groups), 'adult_skipped': adult, 'channel_icons': icons, 'icons_from_tv_logos': logo_added, 'logo_only_channels': logo_only,
+            'channels_total': len(groups), 'adult_skipped': adult, 'channel_icons': icons, 'icons_from_tv_logos': logo_added, 'logo_only_channels': logo_only, 'cinema_placeholders': len(holders),
             'channels_with_guide': len(picks), 'with_descriptions': with_desc,
             'matched_by_playlist_id': sum(1 for c in picks.values() if c['by_id']),
             'israeli': len(il), 'israeli_with_guide': sum(1 for g in il if g.key in picks),
@@ -634,6 +695,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
     p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
+    p.add_argument('--placeholders', default=os.path.join(HERE, 'placeholders.csv'))
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
     p.add_argument('--logos', default=os.path.join(HERE, 'logos.csv'))
     p.add_argument('--iptvorg', default=os.path.join(HERE, 'iptv-db'))
