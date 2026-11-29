@@ -239,6 +239,14 @@ def load_logo_overrides(path):
     return out
 
 
+# icon hosts seen empty in OTT Navigator (29.11: Home Plus, Hop!, HOT 3, Keshet 12, Kan 11)
+WEAK_ICON_HOSTS = ('stream.u7c.biz', 'only4.tv', 'images.frp1.ott.kaltura.com')
+
+
+def weak_icon(url):
+    return (urlparse(url).hostname or '') in WEAK_ICON_HOSTS
+
+
 def country_folders(g):
     folders = []
     if g.il:
@@ -419,9 +427,11 @@ def build(args):
                     for nm in g.names:
                         ET.SubElement(ch, 'display-name').text = nm
                     icon = c.get('icon') or next((o['icon'] for o in g.cands if o.get('icon')), '')
-                    if not icon:
-                        icon = find_logo(g, logo_tree, logo_over)
-                        logo_added += bool(icon)
+                    logo = find_logo(g, logo_tree, logo_over)
+                    # tv-logos wins for Israeli channels and over icon hosts that the player cannot open
+                    if logo and (not icon or g.il or weak_icon(icon)):
+                        icon = logo
+                        logo_added += 1
                     if icon:
                         ET.SubElement(ch, 'icon', src=icon)
                         icons += 1
