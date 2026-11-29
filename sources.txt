@@ -20,3 +20,18 @@ https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/guide.xml.gz
 http://uhd.bear-tv.net:8080/bear_uhd/epg.xml
 http://uhd.bear-tv.net:8080/beear_uhd_ru_hd_ua/epg.xml
 http://de.bear-tv.net:8080/beear_tv_de_il_hd/epg.xml
+# От Алексея 29.11 (его список EPG; кинозалы JOKER / jk_ и др.)
+http://epg.iptvcinema.ru/epg.gz
+https://epg.tvoetv.io/api/epg.xml.gz
+http://epg.streaming-elbrus.su/xmltv/epg.xml.gz
+http://epg.cdntv.online/full.xml.gz
+https://tvboom.tv/epg/epg.xml.gz
+http://epg.team/tvteam.xml.3.1
+https://teleguide.info/download/new3/xmltv.xml.gz
+http://s1.tvshka.net/epg/xmltv.xml.gz
+http://stb.shara-tv.org/epg/epgtv.xml.gz
+http://st.kineskop.tv/epg.xml.gz
+https://iptvx.one/EPG
+http://epg.g-cdn.app/xmltv.xml.gz
+http://epg.one/epg2.xml.gz
+http://dortmundez.ucoz.net/epg/epg.xml.gz
