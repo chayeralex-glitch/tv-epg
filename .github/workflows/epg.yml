@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.py, sources.txt, channels.csv, .github/workflows/epg.yml]
+    paths: [build.py, sources.txt, channels.csv, aliases.csv, .github/workflows/epg.yml]
 
 concurrency:
   group: epg

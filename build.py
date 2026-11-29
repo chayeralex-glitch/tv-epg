@@ -26,8 +26,8 @@ _ORIG = re.compile(r'\borig\b', re.I)
 _JUNK = re.compile(r'[^\w+]|_')
 
 # The five main Israeli channels have many names
-CANON = {'11': 'kan11', 'kan11': 'kan11', 'כאן11': 'kan11',
-         '12': 'keshet12', 'keshet12': 'keshet12', 'קשת12': 'keshet12', 'ערוץ12': 'keshet12',
+CANON = {'11': 'kan11', 'kan11': 'kan11', 'כאן11': 'kan11', 'кан11': 'kan11', 'канал11': 'kan11',
+         '12': 'keshet12', 'keshet12': 'keshet12', 'кешет12': 'keshet12', 'канал12': 'keshet12', 'קשת12': 'keshet12', 'ערוץ12': 'keshet12',
          '13': 'reshet13', 'reshet13': 'reshet13', 'רשת13': 'reshet13', 'ערוץ13': 'reshet13',
          '14': 'now14', 'now14': 'now14', 'ערוץ14': 'now14', 'עכשיו14': 'now14',
          '9': 'il9', 'ערוץ9': 'il9'}
@@ -83,10 +83,10 @@ CYR = re.compile('[Ѐ-ӿ]')
 
 
 class Stat:
-    __slots__ = ('id', 'names', 'starts', 'now', 'upcoming', 'desc', 'cyr', 'heb', 'last')
+    __slots__ = ('id', 'names', 'icon', 'starts', 'now', 'upcoming', 'desc', 'cyr', 'heb', 'last')
 
     def __init__(self, cid):
-        self.id, self.names, self.starts = cid, [], []
+        self.id, self.names, self.starts, self.icon = cid, [], [], ''
         self.now, self.upcoming, self.desc, self.cyr, self.heb, self.last = False, 0, 0, 0, 0, 0
 
 
@@ -105,6 +105,9 @@ def scan(path):
                 cid = el.get('id') or ''
                 s = stats.get(cid) or stats.setdefault(cid, Stat(cid))
                 s.names += [(d.text or '').strip() for d in el.findall('display-name') if d.text]
+                if not s.icon:
+                    ic = next((i.get('src') for i in el.findall('icon') if (i.get('src') or '').startswith('http')), '')
+                    s.icon = ic.strip()
                 root.clear()
             elif el.tag == 'programme':
                 cid = el.get('channel') or ''
@@ -167,6 +170,24 @@ def load_channels(path):
     return groups, adult
 
 
+def load_aliases(path, groups):
+    """aliases.csv: name,channel -- Alexey's own names in OTT Navigator, added as display-name."""
+    n = 0
+    if not os.path.exists(path):
+        return n
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            name, chan = (r.get('name') or '').strip(), (r.get('channel') or '').strip()
+            if not name or not chan:
+                continue
+            for k in {canon_key(chan, True), canon_key(chan, False)} - {None}:
+                g = groups.get(k)
+                if g and name not in g.names:
+                    g.names.append(name)
+                    n += 1
+    return n
+
+
 def family(src):
     if src.startswith('grab:'):
         return src
@@ -201,6 +222,7 @@ def build(args):
         for i in g.ids:
             by_id.setdefault(i, g)
     print(f'channels: {len(groups)} unique (adult skipped: {adult})', flush=True)
+    print(f'aliases added: {load_aliases(args.aliases, groups)}', flush=True)
 
     work = tempfile.mkdtemp(prefix='epg-')
     sources = [(u, u) for u in read_sources(args.sources)]
@@ -251,7 +273,7 @@ def build(args):
                     if s.id in seen:
                         continue
                     seen.add(s.id)
-                    g.cands.append({'src': src, 'path': path, 'fam': fam, 'id': s.id, 'by_id': by_tvg,
+                    g.cands.append({'src': src, 'path': path, 'fam': fam, 'id': s.id, 'by_id': by_tvg, 'icon': s.icon,
                                     'starts': s.starts, 'now': s.now, 'desc': s.desc / s.upcoming,
                                     'text': (s.cyr + s.heb) / s.upcoming, 'heb': s.heb / s.upcoming,
                                     'days': round((s.last - NOW_MIN) / 1440, 1)})
@@ -287,7 +309,7 @@ def build(args):
         frm, to = NOW_MIN - 360, int(dt.datetime.combine(NOW.date() + dt.timedelta(days=4), dt.time(),
                                                          tzinfo=dt.timezone.utc).timestamp() // 60)
         used, wanted = set(), {}
-        programmes = 0
+        programmes = icons = 0
         with gzip.open(tmp_out, 'wt', encoding='utf-8') as out:
             out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="tv-epg">\n')
             for key, c in picks.items():
@@ -300,6 +322,10 @@ def build(args):
                     ch = ET.Element('channel', id=i)
                     for nm in g.names:
                         ET.SubElement(ch, 'display-name').text = nm
+                    icon = c.get('icon') or next((o['icon'] for o in g.cands if o.get('icon')), '')
+                    if icon:
+                        ET.SubElement(ch, 'icon', src=icon)
+                        icons += 1
                     out.write(ET.tostring(ch, encoding='unicode') + '\n')
                 wanted.setdefault(c['path'], {}).setdefault(c['id'], []).extend(ids)
             for path, chans in wanted.items():
@@ -326,7 +352,7 @@ def build(args):
         il = [g for g in groups.values() if g.il]
         summary = {
             'built_utc': NOW.strftime('%Y-%m-%d %H:%M'),
-            'channels_total': len(groups), 'adult_skipped': adult,
+            'channels_total': len(groups), 'adult_skipped': adult, 'channel_icons': icons,
             'channels_with_guide': len(picks), 'with_descriptions': with_desc,
             'matched_by_playlist_id': sum(1 for c in picks.values() if c['by_id']),
             'israeli': len(il), 'israeli_with_guide': sum(1 for g in il if g.key in picks),
@@ -367,6 +393,7 @@ def make_grab_channels(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
+    p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
     p.add_argument('--grab-dir', default=os.path.join(HERE, 'grab'))
     p.add_argument('--out', default=os.path.join(HERE, 'public', 'epg.xml.gz'))
