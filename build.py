@@ -506,7 +506,7 @@ def build(args):
                          if any(o['fam'] == f and agree(c['starts'], o['starts']) >= 0.7 for o in g.cands))
                 c['confirm'], c['of'] = ok, len(others)
                 score = (2000 if c['now'] else 0) + (3000 * ok / len(others) if others else 0) \
-                    + (600 if c['by_id'] else 0) + 900 * c['desc'] + 300 * c['text'] + 100 * min(max(c['days'], 0), 3)
+                    + (600 if c['by_id'] else 0) + 2000 * c['desc'] + 300 * c['text'] + 800 * min(max(c['days'], 0), 3)
                 if g.il:
                     score += 6000 * c['heb'] + (5000 if c['fam'] == 'epg.team' and c['heb'] > 0.5 else 0)
                 c['score'] = score
