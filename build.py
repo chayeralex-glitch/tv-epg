@@ -107,7 +107,7 @@ def scan(path):
                 s.names += [(d.text or '').strip() for d in el.findall('display-name') if d.text]
                 if not s.icon:
                     ic = next((i.get('src') for i in el.findall('icon') if (i.get('src') or '').startswith('http')), '')
-                    s.icon = ic.strip()
+                    s.icon = fix_icon(ic.strip())
                 root.clear()
             elif el.tag == 'programme':
                 cid = el.get('channel') or ''
@@ -244,8 +244,22 @@ def load_logo_overrides(path):
 WEAK_ICON_HOSTS = ('stream.u7c.biz', 'only4.tv', 'images.frp1.ott.kaltura.com')
 
 
+_WM = re.compile(r'^https?://(?:upload|thumb)\.wikimedia\.org/wikipedia/([a-z]+)/(?:thumb/)?([0-9a-f])/([0-9a-f]{2})/([^/?#]+\.svg)$', re.I)
+
+
+def fix_icon(url):
+    """Players do not draw SVG: Wikimedia SVG -> its 250px PNG thumbnail (29.11: Discovery IL empty)."""
+    m = _WM.match(url or '')
+    if m:
+        wiki, a, ab, fn = m.groups()
+        return f'https://upload.wikimedia.org/wikipedia/{wiki}/thumb/{a}/{ab}/{fn}/250px-{fn}.png'
+    return url
+
+
 def weak_icon(url):
-    return (urlparse(url).hostname or '') in WEAK_ICON_HOSTS
+    if (urlparse(url).hostname or '') in WEAK_ICON_HOSTS:
+        return True
+    return urlparse(url).path.lower().endswith('.svg')  # an SVG the player cannot draw
 
 
 def country_folders(g):
@@ -310,8 +324,8 @@ def load_iptvorg(folder):
     best = {}
     with open(lg_csv, encoding='utf-8', newline='') as f:
         for r in csv.DictReader(f):
-            url = (r.get('url') or '').strip()
-            if not url.startswith('https://'):
+            url = fix_icon((r.get('url') or '').strip())
+            if not url.startswith('https://') or weak_icon(url):
                 continue
             try:
                 w = int(r.get('width') or 0)
@@ -523,13 +537,14 @@ def build(args):
                     ch = ET.Element('channel', id=i)
                     for nm in g.names:
                         ET.SubElement(ch, 'display-name').text = nm
-                    icon = c.get('icon') or next((o['icon'] for o in g.cands if o.get('icon')), '')
+                    icon = next((u for u in [c.get('icon')] + [o.get('icon') for o in g.cands]
+                                 if u and not weak_icon(u)), '') or c.get('icon') or ''
                     logo = find_logo(g, logo_tree, logo_over)
                     # tv-logos wins for Israeli channels and over icon hosts that the player cannot open
                     if logo and (not icon or g.il or weak_icon(icon)):
                         icon = logo
                         logo_added += 1
-                    if icon:
+                    if icon and not weak_icon(icon):
                         ET.SubElement(ch, 'icon', src=icon)
                         icons += 1
                     out.write(ET.tostring(ch, encoding='unicode') + '\n')
