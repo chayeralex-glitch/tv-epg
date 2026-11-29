@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""English free channels playlist (legal free / FAST services only): movies, series, cartoons, food, travel, documentary.
+
+Sources: iptv-org (publicly available streams, English) + i.mjh.nz playlists of free ad-supported services
+(Samsung TV Plus, Pluto TV, Plex, Roku) for English-speaking regions. Every stream is probed; dead and
+low-quality ones are dropped; duplicates by name keep the best quality. Output: public-en/en.m3u + report.json.
+Python 3.8+, standard library only.   python en/build_en.py
+"""
+import concurrent.futures as cf, json, os, re, sys, time, urllib.request
+from urllib.parse import urljoin
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), 'public-en')
+UA = 'Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
+
+IPTV_ORG = 'https://iptv-org.github.io/iptv/languages/eng.m3u'
+MJH = {  # service -> regions (English-speaking); file names: <region>.m3u8 / <region>.xml.gz
+    'SamsungTVPlus': ['us', 'gb', 'ca', 'au'],
+    'PlutoTV': ['us', 'gb', 'ca'],
+    'Plex': ['us', 'gb', 'ca', 'au'],
+    'Roku': ['all'],
+}
+# our groups (Russian, as in Alexey's player) <- keywords in the source group-title / name
+GROUPS = [
+    ('🍳 Еда', r'food|cook|kitchen|chef|culinary|baking|recipe'),
+    ('✈️ Путешествия', r'travel|outdoor|adventure|explore|journey|tour'),
+    ('🧸 Мультфильмы', r'animation|cartoon|kids|children|family|anime|toon'),
+    ('🎬 Фильмы', r'movie|film|cinema|classic|western|thriller|horror|action'),
+    ('📺 Сериалы', r'series|drama|sitcom|comedy|crime|mystery|reality|tv shows|entertainment'),
+    ('🌍 Документальные', r'documentar|nature|science|history|wildlife|animal|discovery|space'),
+]
+SKIP = re.compile(r'news|sport|music|relig|shop|weather|business|legislat|xxx|adult|local|radio|lottery|auction|gaming|esport', re.I)
+MIN_HEIGHT = 576  # drop streams whose best variant is below this (when known)
+
+
+def get(url, limit=None, timeout=20):
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(limit) if limit else r.read(), r.geturl()
+
+
+def parse_m3u(text, src):
+    out, info = [], None
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith('#EXTINF'):
+            info = line
+        elif line and not line.startswith('#') and info:
+            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', info))
+            name = info.rsplit(',', 1)[-1].strip()
+            out.append({'name': name, 'url': line, 'id': attrs.get('tvg-id', ''), 'logo': attrs.get('tvg-logo', ''),
+                        'group': attrs.get('group-title', ''), 'src': src})
+            info = None
+    return out
+
+
+def our_group(ch):
+    text = f"{ch['group']} {ch['name']}"
+    if SKIP.search(ch['group'] or '') and not re.search(GROUPS[0][1] + '|' + GROUPS[1][1], text, re.I):
+        return None
+    for g, pat in GROUPS:
+        if re.search(pat, text, re.I):
+            return g
+    return None
+
+
+def probe(ch):
+    """-> (ok, height) ; reads the playlist and, for a master, the best variant's resolution."""
+    try:
+        body, final = get(ch['url'], limit=200000, timeout=12)
+        txt = body.decode('utf-8', 'ignore')
+        if '#EXTM3U' not in txt[:200]:
+            return False, 0
+        hs = [int(h) for h in re.findall(r'RESOLUTION=\d+x(\d+)', txt)]
+        if hs:
+            return True, max(hs)
+        if '#EXT-X-STREAM-INF' in txt:
+            return True, 0
+        # media playlist: must list segments
+        return ('#EXTINF' in txt), 0
+    except Exception:
+        return False, 0
+
+
+def main():
+    t0 = time.time()
+    cands, report, epgs = [], {'sources': []}, []
+    try:
+        body, _ = get(IPTV_ORG)
+        items = parse_m3u(body.decode('utf-8', 'ignore'), 'iptv-org')
+        cands += items
+        report['sources'].append({'source': IPTV_ORG, 'channels': len(items)})
+    except Exception as e:
+        report['sources'].append({'source': IPTV_ORG, 'error': str(e)[:100]})
+    for svc, regions in MJH.items():
+        for rg in regions:
+            u = f'https://i.mjh.nz/{svc}/{rg}.m3u8'
+            try:
+                body, _ = get(u)
+                items = parse_m3u(body.decode('utf-8', 'ignore'), f'{svc}/{rg}')
+                cands += items
+                epgs.append(f'https://i.mjh.nz/{svc}/{rg}.xml.gz')
+                report['sources'].append({'source': u, 'channels': len(items)})
+            except Exception as e:
+                report['sources'].append({'source': u, 'error': str(e)[:100]})
+    picked = []
+    for ch in cands:
+        g = our_group(ch)
+        if g:
+            ch['ours'] = g
+            picked.append(ch)
+    print(f'candidates {len(cands)}, in our groups {len(picked)}', flush=True)
+    with cf.ThreadPoolExecutor(48) as ex:
+        res = list(ex.map(probe, picked))
+    alive = []
+    for ch, (ok, h) in zip(picked, res):
+        if ok and (h == 0 or h >= MIN_HEIGHT):
+            ch['h'] = h
+            alive.append(ch)
+    best = {}
+    for ch in alive:
+        k = re.sub(r'[^a-z0-9]', '', re.sub(r'\(.*?\)|\[.*?\]|\b(hd|fhd|uhd|4k|us|uk|gb)\b', '', ch['name'].lower()))
+        if k not in best or ch['h'] > best[k]['h']:
+            best[k] = ch
+    final = sorted(best.values(), key=lambda c: ([g for g, _ in GROUPS].index(c['ours']), c['name'].lower()))
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, 'en.m3u'), 'w', encoding='utf-8') as f:
+        f.write(f'#EXTM3U url-tvg="{",".join(epgs)}"\n')
+        for c in final:
+            f.write(f'#EXTINF:-1 tvg-id="{c["id"]}" tvg-logo="{c["logo"]}" group-title="{c["ours"]}",{c["name"]}\n{c["url"]}\n')
+    by_group = {}
+    for c in final:
+        by_group[c['ours']] = by_group.get(c['ours'], 0) + 1
+    report.update({'built_utc': time.strftime('%Y-%m-%d %H:%M', time.gmtime()), 'candidates': len(cands),
+                   'in_groups': len(picked), 'alive': len(alive), 'final': len(final), 'by_group': by_group,
+                   'by_source': {s: sum(1 for c in final if c['src'] == s) for s in sorted({c['src'] for c in final})},
+                   'epg': epgs, 'seconds': int(time.time() - t0)})
+    with open(os.path.join(OUT, 'report.json'), 'w', encoding='utf-8') as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in report.items() if k != 'sources'}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
