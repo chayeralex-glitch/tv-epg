@@ -199,6 +199,7 @@ COUNTRY_WORDS = {'израил': 'israel', 'росси': 'russia', 'украин
                  'беларус': 'world-europe', 'казах': 'world-asia', 'армен': 'world-asia', 'грузи': 'world-europe'}
 SUFFIX_COUNTRY = {'il': 'israel', 'ru': 'russia', 'ua': 'ukraine', 'de': 'germany', 'fr': 'france', 'it': 'italy',
                   'es': 'spain', 'tr': 'turkey', 'pl': 'poland', 'uk': 'united-kingdom', 'us': 'united-states'}
+IPTVORG = ({}, {})
 FALLBACK_FOLDERS = ['international', 'united-states', 'united-kingdom', 'world-europe', 'world-middle-east',
                     'world-asia', 'world-africa', 'world-latin-america']
 
@@ -276,10 +277,15 @@ def find_logo(g, tree, overrides):
     for k in keys:
         if k in overrides:
             return overrides[k]
-    if not tree:
+    if not tree and not IPTVORG[0]:
         return ''
     own = [f for f in country_folders(g) if f in tree]
-    for folders, short_ok in ((own, True), (FALLBACK_FOLDERS, False)):
+    for folders, short_ok in ((own, True), ([], False), (FALLBACK_FOLDERS, False)):
+        if not folders and short_ok is False and IPTVORG[0]:
+            u = find_iptvorg(g, IPTVORG)
+            if u:
+                return u
+            continue
         for f in folders:
             idx = tree.get(f, {})
             for k in keys:
@@ -288,6 +294,94 @@ def find_logo(g, tree, overrides):
                 if k in idx:
                     return LOGO_RAW + idx[k]
     return ''
+
+
+# ---------- logos from iptv-org/database (data/channels.csv + data/logos.csv) ----------
+FOLDER_CC = {'israel': 'IL', 'russia': 'RU', 'ukraine': 'UA', 'germany': 'DE', 'france': 'FR', 'italy': 'IT',
+             'spain': 'ES', 'turkey': 'TR', 'poland': 'PL', 'united-kingdom': 'UK', 'united-states': 'US'}
+
+
+def load_iptvorg(folder):
+    """-> (by_id {id_lower: url}, by_key {key: [(country, url)]}); empty if the folder is missing."""
+    by_id, by_key = {}, {}
+    ch_csv, lg_csv = os.path.join(folder or '', 'data', 'channels.csv'), os.path.join(folder or '', 'data', 'logos.csv')
+    if not folder or not os.path.exists(ch_csv) or not os.path.exists(lg_csv):
+        return by_id, by_key
+    best = {}
+    with open(lg_csv, encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            url = (r.get('url') or '').strip()
+            if not url.startswith('https://'):
+                continue
+            try:
+                w = int(r.get('width') or 0)
+            except ValueError:
+                w = 0
+            rank = (not r.get('feed'), (r.get('in_use') or '').upper() == 'TRUE', (r.get('format') or '') != 'SVG', min(w, 600))
+            cid = r.get('channel') or ''
+            if cid not in best or rank > best[cid][0]:
+                best[cid] = (rank, url)
+    with open(ch_csv, encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            cid = r.get('id') or ''
+            if cid not in best or (r.get('is_nsfw') or '').upper() == 'TRUE':
+                continue
+            url, cc = best[cid][1], (r.get('country') or '').upper()
+            by_id[cid.lower()] = url
+            names = [r.get('name') or ''] + [a for a in (r.get('alt_names') or '').split(';') if a]
+            for nm in names:
+                k = name_key(nm)
+                if k:
+                    by_key.setdefault(k, []).append((cc, url))
+    return by_id, by_key
+
+
+_CC_TAIL = re.compile(r'\s+([A-Z]{2})$')
+_SKIP_CC = {'HD', 'TV', 'SD', 'FM', 'XL', 'UHD'}
+
+
+def logo_keys(g):
+    """[(key, country)] for each name: country code at the end of the name is cut off and kept."""
+    out = []
+    for nm in g.names:
+        cc, base = '', re.sub(r'\s+(?:F?HD|UHD|4K|SD|HEVC|orig)\b', ' ', nm, flags=re.I).strip()
+        m = _CC_TAIL.search(base)
+        if m and m.group(1) not in _SKIP_CC:
+            cc, base = m.group(1), base[:m.start()]
+        k = name_key(base)
+        if k:
+            out.append((k, 'GB' if cc == 'UK' else cc))
+    return out
+
+
+def find_iptvorg(g, org):
+    by_id, by_key = org
+    for i in g.ids:
+        u = by_id.get(i.lower())
+        if u:
+            return u
+    pairs = logo_keys(g)
+    ccs = {FOLDER_CC[f] for f in country_folders(g) if f in FOLDER_CC} | {cc for _, cc in pairs if cc}
+    if 'UK' in ccs:
+        ccs.add('GB')
+    for k, _ in pairs:
+        own = [u for cc, u in by_key.get(k) or [] if cc in ccs]
+        if own:
+            return own[0]
+    for k, _ in pairs:
+        if len(k) < 3 or NUMERIC.match(k):
+            continue
+        hits = by_key.get(k) or []
+        if not hits:
+            continue
+        if len({u for _, u in hits}) == 1:
+            return hits[0][1]
+        for pref in ('INT', 'US', 'GB'):
+            u = next((u for cc, u in hits if cc == pref), '')
+            if u:
+                return u
+    return ''
+
 
 def family(src):
     if src.startswith('grab:'):
@@ -413,6 +507,9 @@ def build(args):
         programmes = icons = logo_added = logo_only = 0
         logo_tree = load_logo_tree(args.logo_tree)
         logo_over = load_logo_overrides(args.logos)
+        global IPTVORG
+        IPTVORG = load_iptvorg(args.iptvorg)
+        print(f'iptv-org logos: {len(IPTVORG[0])}', flush=True)
         print(f'logo folders: {len(logo_tree)}, overrides: {len(logo_over)}', flush=True)
         with gzip.open(tmp_out, 'wt', encoding='utf-8') as out:
             out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="tv-epg">\n')
@@ -524,6 +621,7 @@ def main():
     p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
     p.add_argument('--logos', default=os.path.join(HERE, 'logos.csv'))
+    p.add_argument('--iptvorg', default=os.path.join(HERE, 'iptv-db'))
     p.add_argument('--logo-tree', default=os.path.join(HERE, 'logos-tree.txt'))
     p.add_argument('--grab-dir', default=os.path.join(HERE, 'grab'))
     p.add_argument('--out', default=os.path.join(HERE, 'public', 'epg.xml.gz'))

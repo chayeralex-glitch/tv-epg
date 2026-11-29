@@ -54,12 +54,14 @@ jobs:
           ls -la grab || true
 
       # Logo list of tv-logo/tv-logos (names only, no images): fills logos the sources do not have.
-      - name: Get tv-logos list
+      - name: Get logo lists (tv-logos, iptv-org/database)
         continue-on-error: true
         run: |
           git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/tv-logo/tv-logos.git tv-logos
           git -C tv-logos ls-tree -r --name-only HEAD > logos-tree.txt
           wc -l logos-tree.txt
+          git clone -q --depth 1 https://github.com/iptv-org/database.git iptv-db
+          wc -l iptv-db/data/logos.csv
 
       - name: Build guide
         run: python build.py --out public/epg.xml.gz
