@@ -135,8 +135,20 @@ def main():
     print(f'candidates {len(cands)}, in our groups {len(picked)}', flush=True)
     with cf.ThreadPoolExecutor(48) as ex:
         res = list(ex.map(probe, picked))
+    # 30.11 (Алексей): каналы, которые не играют из Израиля (проверка с его домашнего Bezeq) — en/il_bad.txt, по tvg-id или url.
+    # Новые (не проверенные) остаются до следующей проверки.
+    il_bad = set()
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'il_bad.txt'), encoding='utf-8') as f:
+            il_bad = {l.split('\t', 1)[0].strip() for l in f if l.strip() and not l.startswith('#')}
+    except FileNotFoundError:
+        pass
+    dropped_il = 0
     alive = []
     for ch, (ok, h) in zip(picked, res):
+        if il_bad and ((ch['id'] and ch['id'] in il_bad) or ch['url'] in il_bad):
+            dropped_il += 1
+            continue
         if ok and (h == 0 or h >= MIN_HEIGHT):
             ch['h'] = h
             alive.append(ch)
@@ -155,7 +167,7 @@ def main():
     for c in final:
         by_group[c['ours']] = by_group.get(c['ours'], 0) + 1
     report.update({'built_utc': time.strftime('%Y-%m-%d %H:%M', time.gmtime()), 'candidates': len(cands),
-                   'in_groups': len(picked), 'alive': len(alive), 'final': len(final), 'by_group': by_group,
+                   'in_groups': len(picked), 'dropped_israel': dropped_il, 'alive': len(alive), 'final': len(final), 'by_group': by_group,
                    'by_source': {s: sum(1 for c in final if c['src'] == s) for s in sorted({c['src'] for c in final})},
                    'epg': epgs, 'seconds': int(time.time() - t0)})
     with open(os.path.join(OUT, 'report.json'), 'w', encoding='utf-8') as f:
