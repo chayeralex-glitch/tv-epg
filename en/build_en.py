@@ -146,7 +146,8 @@ def main():
     dropped_il = 0
     alive = []
     for ch, (ok, h) in zip(picked, res):
-        if il_bad and ((ch['id'] and ch['id'] in il_bad) or ch['url'] in il_bad):
+        # Plex из Израиля не играет совсем (0 из 94 — 404/403/429), выкидываем источник целиком
+        if ch['src'].startswith('plex') or (il_bad and ((ch['id'] and ch['id'] in il_bad) or ch['url'] in il_bad)):
             dropped_il += 1
             continue
         if ok and (h == 0 or h >= MIN_HEIGHT):
