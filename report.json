@@ -1,0 +1,365 @@
+{
+ "built_utc": "2026-12-05 08:10",
+ "channels_total": 5772,
+ "adult_skipped": 253,
+ "channel_icons": 4865,
+ "icons_from_tv_logos": 266,
+ "logo_only_channels": 736,
+ "cinema_placeholders": 131,
+ "channels_with_guide": 4489,
+ "with_descriptions": 3182,
+ "matched_by_playlist_id": 1474,
+ "israeli": 114,
+ "israeli_with_guide": 100,
+ "israeli_hebrew": 93,
+ "israeli_from_epg_team": 65,
+ "programmes": 329266,
+ "size_mb": 23.5,
+ "sources": [
+  {
+   "source": "http://epg.team/tvteam.xml.gz",
+   "status": "ok",
+   "channels": 3930,
+   "ours": 975,
+   "mb": 49.7
+  },
+  {
+   "source": "https://bcumedia.pro/epg.xml.gz",
+   "status": "ok",
+   "channels": 1751,
+   "ours": 720,
+   "mb": 15.0
+  },
+  {
+   "source": "http://epg.it999.ru/edem.xml.gz",
+   "status": "ok",
+   "channels": 3205,
+   "ours": 1904,
+   "mb": 39.1
+  },
+  {
+   "source": "http://only4.tv/epg/epg.xml.gz",
+   "status": "ok",
+   "channels": 2816,
+   "ours": 1414,
+   "mb": 19.7
+  },
+  {
+   "source": "http://api.ttvrun.one/ttv.xmltv.xml.gz",
+   "status": "ok",
+   "channels": 1595,
+   "ours": 271,
+   "mb": 12.2
+  },
+  {
+   "source": "https://antifriz.tv/xmltv.xml.gz",
+   "status": "ok",
+   "channels": 1360,
+   "ours": 554,
+   "mb": 22.0
+  },
+  {
+   "source": "http://topiptv.info/download/topiptv.xml.gz",
+   "status": "ok",
+   "channels": 474,
+   "ours": 295,
+   "mb": 5.7
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz",
+   "status": "ok",
+   "channels": 28016,
+   "ours": 1251,
+   "mb": 196.8
+  },
+  {
+   "source": "https://iptvx.one/epg/epg.xml.gz",
+   "status": "ok",
+   "channels": 4393,
+   "ours": 1831,
+   "mb": 25.1
+  },
+  {
+   "source": "https://epg.pw/xmltv/epg_RU.xml.gz",
+   "status": "ok",
+   "channels": 4261,
+   "ours": 1680,
+   "mb": 17.5
+  },
+  {
+   "source": "https://raw.githubusercontent.com/PSYSANICH777/israel-epg/main/guide.xml.gz",
+   "status": "ok",
+   "channels": 2,
+   "ours": 1,
+   "mb": 0.0
+  },
+  {
+   "source": "https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz",
+   "status": "ok",
+   "channels": 200,
+   "ours": 23,
+   "mb": 1.9
+  },
+  {
+   "source": "https://infabls.github.io/iptv-epg/epg.xml.gz",
+   "status": "ok",
+   "channels": 33,
+   "ours": 55,
+   "mb": 0.6
+  },
+  {
+   "source": "http://www.teleguide.info/download/new3/xmltv.xml.gz",
+   "status": "ok",
+   "channels": 676,
+   "ours": 383,
+   "mb": 4.3
+  },
+  {
+   "source": "https://iptv.pm/epg/epg.xml.gz",
+   "status": "ok",
+   "channels": 2049,
+   "ours": 1978,
+   "mb": 28.8
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
+   "status": "ok",
+   "channels": 119,
+   "ours": 14,
+   "mb": 0.6
+  },
+  {
+   "source": "https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/guide.xml.gz",
+   "status": "ok",
+   "channels": 1700,
+   "ours": 139,
+   "mb": 4.7
+  },
+  {
+   "source": "http://uhd.bear-tv.net:8080/bear_uhd/epg.xml",
+   "status": "HTTPError: HTTP Error 404: Not Found",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "http://uhd.bear-tv.net:8080/beear_uhd_ru_hd_ua/epg.xml",
+   "status": "ok",
+   "channels": 100,
+   "ours": 0,
+   "mb": 9.3
+  },
+  {
+   "source": "http://de.bear-tv.net:8080/beear_tv_de_il_hd/epg.xml",
+   "status": "ok",
+   "channels": 73,
+   "ours": 0,
+   "mb": 11.4
+  },
+  {
+   "source": "http://epg.iptvcinema.ru/epg.gz",
+   "status": "ok",
+   "channels": 14207,
+   "ours": 2631,
+   "mb": 66.8
+  },
+  {
+   "source": "https://epg.tvoetv.io/api/epg.xml.gz",
+   "status": "ok",
+   "channels": 1449,
+   "ours": 708,
+   "mb": 20.5
+  },
+  {
+   "source": "http://epg.streaming-elbrus.su/xmltv/epg.xml.gz",
+   "status": "ok",
+   "channels": 2526,
+   "ours": 1083,
+   "mb": 19.7
+  },
+  {
+   "source": "http://epg.cdntv.online/full.xml.gz",
+   "status": "ok",
+   "channels": 1470,
+   "ours": 551,
+   "mb": 13.3
+  },
+  {
+   "source": "https://tvboom.tv/epg/epg.xml.gz",
+   "status": "ok",
+   "channels": 674,
+   "ours": 0,
+   "mb": 2.4
+  },
+  {
+   "source": "http://epg.team/tvteam.xml.3.1",
+   "status": "ok",
+   "channels": 3930,
+   "ours": 975,
+   "mb": 215.0
+  },
+  {
+   "source": "https://teleguide.info/download/new3/xmltv.xml.gz",
+   "status": "ok",
+   "channels": 676,
+   "ours": 383,
+   "mb": 4.3
+  },
+  {
+   "source": "http://s1.tvshka.net/epg/xmltv.xml.gz",
+   "status": "URLError: <urlopen error [Errno -2] Name or service not known>",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "http://stb.shara-tv.org/epg/epgtv.xml.gz",
+   "status": "URLError: <urlopen error [Errno -2] Name or service not known>",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "http://st.kineskop.tv/epg.xml.gz",
+   "status": "HTTPError: HTTP Error 404: Not Found",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "https://iptvx.one/EPG",
+   "status": "ok",
+   "channels": 4393,
+   "ours": 1831,
+   "mb": 25.1
+  },
+  {
+   "source": "http://epg.g-cdn.app/xmltv.xml.gz",
+   "status": "HTTPError: HTTP Error 403: Forbidden",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "http://epg.one/epg2.xml.gz",
+   "status": "ok",
+   "channels": 3205,
+   "ours": 1904,
+   "mb": 39.1
+  },
+  {
+   "source": "http://dortmundez.ucoz.net/epg/epg.xml.gz",
+   "status": "HTTPError: HTTP Error 404: Not Found",
+   "channels": 0,
+   "ours": 0
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/us.xml.gz",
+   "status": "ok",
+   "channels": 458,
+   "ours": 318,
+   "mb": 0.9
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/gb.xml.gz",
+   "status": "ok",
+   "channels": 182,
+   "ours": 142,
+   "mb": 0.5
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/ca.xml.gz",
+   "status": "ok",
+   "channels": 256,
+   "ours": 192,
+   "mb": 0.5
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/us.xml.gz",
+   "status": "ok",
+   "channels": 593,
+   "ours": 219,
+   "mb": 0.5
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/gb.xml.gz",
+   "status": "ok",
+   "channels": 282,
+   "ours": 167,
+   "mb": 0.2
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/ca.xml.gz",
+   "status": "ok",
+   "channels": 293,
+   "ours": 118,
+   "mb": 0.2
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/us.xml.gz",
+   "status": "ok",
+   "channels": 699,
+   "ours": 239,
+   "mb": 1.2
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/gb.xml.gz",
+   "status": "ok",
+   "channels": 369,
+   "ours": 143,
+   "mb": 0.7
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/ca.xml.gz",
+   "status": "ok",
+   "channels": 465,
+   "ours": 167,
+   "mb": 0.8
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/au.xml.gz",
+   "status": "ok",
+   "channels": 293,
+   "ours": 100,
+   "mb": 0.5
+  },
+  {
+   "source": "https://github.com/matthuisman/i.mjh.nz/raw/master/Roku/all.xml.gz",
+   "status": "ok",
+   "channels": 736,
+   "ours": 296,
+   "mb": 3.3
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_epg.xml",
+   "status": "ok",
+   "channels": 277,
+   "ours": 85,
+   "mb": 3.7
+  },
+  {
+   "source": "grab:mako.co.il",
+   "status": "ok",
+   "channels": 1,
+   "ours": 1
+  },
+  {
+   "source": "grab:tv.mail.ru",
+   "status": "ok",
+   "channels": 363,
+   "ours": 0
+  },
+  {
+   "source": "grab:yes.co.il",
+   "status": "ok",
+   "channels": 70,
+   "ours": 45
+  }
+ ],
+ "logos_checked": 4533,
+ "logos_whitened": 147,
+ "logos_status": {
+  "ok": 4083,
+  "white": 147,
+  "big": 17,
+  "InvalidURL": 8,
+  "UnidentifiedImageError": 10,
+  "HTTPError": 254,
+  "URLError": 14
+ }
+}
