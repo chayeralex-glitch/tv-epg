@@ -455,6 +455,26 @@ def load_placeholders(path):
     return out
 
 
+def load_shifts(path):
+    """shifts.csv: name,minutes,note -- the channel's own guide runs ahead (+) of or behind (-) the picture. Measured by eye."""
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                k = name_key(r.get('name') or '')
+                try:
+                    m = int((r.get('minutes') or '').strip())
+                except ValueError:
+                    continue
+                if k and m:
+                    out[k] = m
+    return out
+
+
+def utc_text(minutes):
+    return dt.datetime.fromtimestamp(minutes * 60, dt.timezone.utc).strftime('%Y%m%d%H%M%S +0000')
+
+
 def placeholder_programmes(ids, title, desc, frm, to, block=240):
     """4-hour blocks covering [frm, to) minutes (UTC), aligned to the block."""
     t = frm - frm % block
@@ -600,11 +620,13 @@ def build(args):
         frm, to = NOW_MIN - 360, int(dt.datetime.combine(NOW.date() + dt.timedelta(days=4), dt.time(),
                                                          tzinfo=dt.timezone.utc).timestamp() // 60)
         used, wanted = set(), {}
+        shifts, id_shift = load_shifts(args.shifts), {}
         programmes = icons = logo_added = logo_only = 0
         logo_tree = load_logo_tree(args.logo_tree)
         logo_over = load_logo_overrides(args.logos)
         global IPTVORG
         IPTVORG = load_iptvorg(args.iptvorg)
+        print(f'time shifts: {shifts}', flush=True)
         print(f'iptv-org logos: {len(IPTVORG[0])}', flush=True)
         print(f'logo folders: {len(logo_tree)}, overrides: {len(logo_over)}', flush=True)
         with gzip.open(tmp_out, 'wt', encoding='utf-8') as out:
@@ -615,6 +637,9 @@ def build(args):
                 if not ids:
                     continue
                 used.update(ids)
+                sh = next((shifts[k] for k in (name_key(n) for n in g.names) if k in shifts), 0)
+                if sh:
+                    id_shift.update(dict.fromkeys(ids, sh))
                 for i in ids:
                     ch = ET.Element('channel', id=i)
                     for nm in g.names:
@@ -676,6 +701,13 @@ def build(args):
                         ids = chans.get(el.get('channel') or '')
                         if ids:
                             a, b = xmltv_minutes(el.get('start')), xmltv_minutes(el.get('stop'))
+                            sh = id_shift.get(ids[0], 0)
+                            if sh and a is not None:
+                                a += sh
+                                el.set('start', utc_text(a))
+                                if b is not None:
+                                    b += sh
+                                    el.set('stop', utc_text(b))
                             if a is not None and (b if b is not None else a) > frm and a < to:
                                 el.tail = None
                                 for i in ids:
@@ -696,7 +728,7 @@ def build(args):
             'israeli': len(il), 'israeli_with_guide': sum(1 for g in il if g.key in picks),
             'israeli_hebrew': sum(1 for g in il if g.key in picks and picks[g.key]['heb'] > 0.5),
             'israeli_from_epg_team': sum(1 for g in il if g.key in picks and picks[g.key]['fam'] == 'epg.team'),
-            'programmes': programmes, 'size_mb': round(os.path.getsize(args.out) / 2 ** 20, 1),
+            'shifted_channels': len(id_shift), 'programmes': programmes, 'size_mb': round(os.path.getsize(args.out) / 2 ** 20, 1),
             'sources': report,
         }
         with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), 'report.json'), 'w', encoding='utf-8') as f:
@@ -733,6 +765,7 @@ def main():
     p.add_argument('--channels', default=os.path.join(HERE, 'channels.csv'))
     p.add_argument('--aliases', default=os.path.join(HERE, 'aliases.csv'))
     p.add_argument('--placeholders', default=os.path.join(HERE, 'placeholders.csv'))
+    p.add_argument('--shifts', default=os.path.join(HERE, 'shifts.csv'))
     p.add_argument('--extra-m3u', action='append', help='more channels from an M3U file or URL')
     p.add_argument('--extra-sources', action='append', help='JSON with "epg": [guide URLs]')
     p.add_argument('--sources', default=os.path.join(HERE, 'sources.txt'))
