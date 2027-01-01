@@ -14,7 +14,7 @@ jobs:
       - name: Find channels
         run: |
           mkdir -p diag-out
-          python diag/find_channels.py "$(cat diag/pattern.txt)" | tee diag-out/found.txt
+          python diag/bear_times.py | tee diag-out/bear.txt
       - name: Publish to branch diag
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
