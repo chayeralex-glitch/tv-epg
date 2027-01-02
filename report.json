@@ -1,0 +1,87 @@
+{
+ "sources": [
+  {
+   "source": "https://iptv-org.github.io/iptv/languages/eng.m3u",
+   "channels": 2947
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_us.m3u",
+   "channels": 463
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_gb.m3u",
+   "channels": 182
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_ca.m3u",
+   "channels": 257
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_us.m3u",
+   "channels": 810
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_gb.m3u",
+   "channels": 282
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_ca.m3u",
+   "channels": 296
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_us.m3u",
+   "channels": 703
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_gb.m3u",
+   "channels": 368
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_ca.m3u",
+   "channels": 463
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_au.m3u",
+   "channels": 293
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/roku_all.m3u",
+   "channels": 267
+  },
+  {
+   "source": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_all.m3u",
+   "error": "HTTP Error 404: Not Found"
+  }
+ ],
+ "built_utc": "2027-01-02 08:30",
+ "candidates": 7331,
+ "in_groups": 2457,
+ "dropped_israel": 680,
+ "alive": 320,
+ "final": 309,
+ "by_group": {
+  "🍳 Еда": 9,
+  "✈️ Путешествия": 12,
+  "🧸 Мультфильмы": 58,
+  "🎬 Фильмы": 55,
+  "📺 Сериалы": 146,
+  "🌍 Документальные": 29
+ },
+ "by_source": {
+  "iptv-org": 309
+ },
+ "epg": [
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/us.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/gb.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/ca.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/us.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/gb.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/ca.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/us.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/gb.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/ca.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/au.xml.gz",
+  "https://github.com/matthuisman/i.mjh.nz/raw/master/Roku/all.xml.gz"
+ ],
+ "seconds": 13
+}
